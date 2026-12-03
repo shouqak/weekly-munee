@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منيو ويكلي – للنشر (Copy)</title>
+<meta name="description" content="منيو كافيه ويكلي — مكة، العوالي. قهوة، مشروبات، حلويات ومخبوزات.">
+<meta name="theme-color" content="#adb8d6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ودود وشبابي، بسيط
+   IDEA: كوب ويكلي نفسه — اللافندر فوق، وصور المنتجات بخلفيتها المائلة الكحلي/الأبيض
+   PICTURE: صور المنتجات المربعة بالقطع المائل؛ كل منتج له صفحته بصورة كبيرة ووصفه
+   COLOUR+TYPE: لافندر #ADB8D6، كحلي #342F43، أوف وايت #F2F3ED، زيتوني وكهرماني كلمسات؛ IBM Plex Sans Arabic + Instrument Serif مائل
+   LAYOUT: شعار، شريط أقسام لاصق، شبكة بطاقات (اسم + سعر + سعرات)، صفحة منتج، زر "اختر لي" عائم */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f2f3ed,#16171f);--ink:light-dark(#342f43,#eceef4);--soft:light-dark(#6a6580,#a9acc0);
+  --lav:light-dark(#adb8d6,#2b2f45);--navy:#342f43;--paper:#f2f3ed;--olive:#b6b134;--amber:#ecb153;
+  --card:light-dark(#fff,#1f2130);--line:light-dark(#dfe1e8,#2e3145)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden}
+.en{font-family:"Instrument Serif",Georgia,serif;font-style:italic;direction:ltr;unicode-bidi:isolate}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--lav);padding:clamp(28px,6vw,72px) max(5vw,16px) clamp(30px,5vw,56px);text-align:center}
+.hero img{width:min(420px,72vw);height:auto;display:block;margin:0 auto}
+.dk-inv{}
+:root[data-theme=dark] .dk-inv{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dk-inv{filter:invert(1)}}
+.hero .tag{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:18px 0 6px}
+.hero .where{display:inline-block;margin-top:14px;font-size:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:99px;padding:4px 14px}
+</style>
+<header class="hero">
+  <img class="dk-inv" src="img/logo.png" alt="كافيه ويكلي" width="700" height="355">
+  <p class="tag en">Same Coffee, Different Weeks</p>
+  <span class="where">مكة – العوالي</span>
+</header>
+
+<style>
+.cats{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.cats .scroll{display:flex;gap:8px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.cats a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:500;min-height:44px;display:flex;align-items:center}
+.cats a.on{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+:root[data-theme=dark] .cats a.on{border-color:#adb8d6}
+</style>
+<nav class="cats" aria-label="أقسام المنيو"><div class="scroll" id="cats"></div></nav>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 64px}
+section{padding-top:clamp(28px,4vw,48px)}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 .en{font-size:.62em;font-weight:400;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:22px}
+.item{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);color:inherit;text-decoration:none}
+a.item{transition:transform .2s,box-shadow .2s}
+a.item:hover{transform:translateY(-3px);box-shadow:0 12px 30px #342f431f}
+.item.pick{animation:pick 1.6s ease}
+@keyframes pick{0%,60%{box-shadow:0 0 0 4px var(--amber)}100%{box-shadow:0 0 0 0 transparent}}
+.stack{position:relative;aspect-ratio:1;display:block;width:100%;perspective:900px;overflow:hidden}
+.cup{position:absolute;inset:0;transition:transform .6s cubic-bezier(.6,.05,.3,1),opacity .6s;backface-visibility:hidden}
+.cup>img{width:100%;height:100%;display:block;object-fit:cover}
+.nopic{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(162deg,#342f43 0 30%,#f2f3ed 30.3%)}
+.nopic img{width:46%;margin-top:22%;opacity:.28}
+.cup.is-back{opacity:0;transform:translateX(-30%) scale(.8) rotate(-6deg)}
+.cup.to-back{opacity:0;transform:translateX(30%) scale(.8) rotate(6deg)}
+.cup.to-front{opacity:1;transform:none}
+.stamp{position:absolute;top:12px;inset-inline-start:12px;z-index:2;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;color:var(--navy);background:var(--paper)}
+.stamp.hot{background:var(--amber)}
+.stamp.iced{background:#adb8d6}
+.stamp.both{background:linear-gradient(90deg,#adb8d6 50%,var(--amber) 50%)}
+.stamp.thump{animation:thump .35s ease}
+@keyframes thump{0%{transform:scale(1.5) rotate(-8deg)}100%{transform:none}}
+.words{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.words b{font-size:18px;line-height:1.3}
+.words .en{font-size:17px;color:var(--soft);line-height:1.2}
+.meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.price{font-size:22px;font-weight:700;white-space:nowrap}
+.price small{font-size:13px;font-weight:500}
+.cal{font-size:13px;color:var(--soft);white-space:nowrap}
+.addons{margin-top:28px;background:var(--lav);border-radius:16px;padding:14px 18px;font-size:15px}
+.fine{font-size:13px;color:var(--soft);margin-top:40px;text-align:center}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.words{padding:10px 12px 12px}.words b{font-size:16px}.words .en{font-size:15px}.price{font-size:19px}.stamp{font-size:12px;padding:2px 9px;top:8px;inset-inline-start:8px}.meta{flex-wrap:wrap}}
+</style>
+<main id="menu"></main>
+
+<style>
+footer{background:var(--navy);color:var(--paper);text-align:center;padding:clamp(56px,8vw,96px) max(5vw,16px) 140px}
+footer img{width:min(300px,64vw);height:auto;display:block;margin:0 auto;filter:invert(1);opacity:.95}
+footer p{margin:14px 0 0}
+footer .en{font-size:clamp(24px,3.4vw,32px);margin-top:22px}
+footer .loc{display:inline-block;margin-top:18px;border:1.5px solid #f2f3ed55;border-radius:99px;padding:6px 20px}
+</style>
+<footer>
+  <img src="img/logo.png" alt="ويكلي" width="700" height="355">
+  <p class="en">By coffee lovers, for coffee lovers</p>
+  <p class="loc">مكة – العوالي</p>
+</footer>
+
+<style>
+#prod{position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+#prod[hidden]{display:none}
+#prod:focus{outline:none}
+#prod .bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#prod .back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+#prod .bar img{height:34px;width:auto}
+.pwrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.pwrap .stack{border-radius:24px;box-shadow:0 20px 50px #342f4322}
+.pinfo h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:6px 0 4px;text-wrap:balance}
+.pinfo .en{font-size:clamp(22px,2.6vw,28px);color:var(--soft);margin:0}
+.seg{display:inline-flex;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:4px;gap:4px;margin-top:18px}
+.seg button{min-height:40px;min-width:84px;border:0;border-radius:99px;background:none;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true].hot{background:var(--amber);color:var(--navy)}
+.seg button[aria-pressed=true].iced{background:#adb8d6;color:var(--navy)}
+.pinfo .desc{font-size:17px;line-height:1.75;margin:18px 0 0;max-width:46ch}
+.pinfo .note{display:inline-block;font-size:14px;background:color-mix(in srgb,var(--olive) 18%,transparent);border-radius:10px;padding:5px 12px;margin-top:14px}
+.pmeta{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.pmeta .price{font-size:40px}
+.pmeta .cal{font-size:16px}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.sizes div{border:1.5px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px;background:var(--card)}
+.sizes b{display:block;font-size:24px;line-height:1.2}
+.sizes span,.sizes small{font-size:13px;color:var(--soft)}
+.related{grid-column:1/-1;border-top:1px solid var(--line);padding-top:28px}
+.related h3{font-size:22px;margin:0 0 16px}
+.related .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+@media(max-width:760px){.pwrap{grid-template-columns:minmax(0,1fr);gap:22px}.pmeta .price{font-size:34px}.related .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+<div id="prod" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+  <div class="bar">
+    <button class="back" type="button">→ رجوع للمنيو</button>
+    <img class="dk-inv" src="img/logo.png" alt="" width="700" height="355">
+  </div>
+  <div class="pwrap"></div>
+</div>
+
+<style>
+#surprise{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;background:var(--navy);color:var(--paper);border:2px solid #adb8d6;border-radius:99px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 24px #342f4366;min-height:48px;white-space:nowrap}
+body.locked #surprise{display:none}
+#veil{position:fixed;inset:0;z-index:20;background:var(--lav);display:grid;place-items:center;padding:20px;overflow:auto}
+#veil[hidden]{display:none}
+#veil .box{width:min(380px,100%);text-align:center}
+#veil .item{border:0;box-shadow:0 20px 50px #342f4333}
+#veil .spinning .words{opacity:.25;transition:opacity .2s}
+#veil .acts{display:flex;gap:10px;justify-content:center;margin-top:18px}
+#veil .acts button{min-height:48px;border-radius:99px;padding:0 22px;font-weight:700;cursor:pointer;border:2px solid var(--navy)}
+#veil .again{background:var(--navy);color:var(--paper)}
+#veil .keep{background:transparent;color:var(--ink)}
+:root[data-theme=dark] #veil .acts button{border-color:#adb8d6}
+#veil .close{position:absolute;top:12px;inset-inline-end:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);font-size:24px;cursor:pointer}
+#veil h3{margin:0 0 14px;font-size:20px}
+</style>
+<button id="surprise" type="button">محتار؟ خلنا نختار لك ✶</button>
+<div id="veil" role="dialog" aria-modal="true" aria-label="اختيار عشوائي" hidden>
+  <button class="close" type="button" aria-label="إغلاق">×</button>
+  <div class="box">
+    <h3>أبشر، هذا اختيارنا لك</h3>
+    <article class="item"></article>
+    <div class="acts">
+      <button class="again" type="button">↻ مرة ثانية</button>
+      <button class="keep" type="button">افتح المنتج</button>
+    </div>
+  </div>
+</div>
+
+<script src="menu.js"></script>
+<script>
+{
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SR = '<small>ر.س</small>';
+const T = { hot: 'حار', iced: 'بارد' };
+const ph = () => '<span class="nopic"><img src="img/logo.png" alt="" loading="lazy"></span>';
+const pic = img => img ? `<img src="img/${esc(img)}.webp" alt="" loading="lazy" decoding="async" width="720" height="720">` : ph();
+
+// كل منتج: وجه حار أو بارد، ورابط خاص فيه
+const face = (it, side) => {
+  const s = side ? it[side] : it;
+  return { ar: s.ar || it.ar, en: s.en || it.en, price: s.price ?? it.price, cal: s.cal ?? it.cal, img: s.img ?? (side ? undefined : it.img), side };
+};
+const all = [], bySlug = {};
+MENU.forEach(sec => sec.items.forEach(it => {
+  it.sec = sec;
+  it.two = !!(it.hot && it.iced);
+  it.first = it.two ? (it.iced.img && !it.hot.img ? 'iced' : 'hot') : null;
+  let s = 'p-' + it.en.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), n = 2;
+  while (bySlug[s]) s = s.replace(/-\d+$/, '') + '-' + n++;
+  it.slug = s; bySlug[s] = it; it.i = all.push(it) - 1;
+}));
+
+const priceHTML = (it, f) => it.sizes
+  ? `<span class="price"><small>يبدأ من</small> ${esc(Math.min(...it.sizes.map(z => z[2])))} ${SR}</span>`
+  : `<span class="price">${esc(f.price)} ${SR}</span>`;
+const calHTML = f => f.cal != null ? `<span class="cal">${esc(f.cal)} سعرة</span>` : '';
+const stampHTML = it => it.two ? '<span class="stamp both">حار · بارد</span>' : it.temp ? `<span class="stamp ${it.temp}">${T[it.temp]}</span>` : '';
+
+// البطاقة: الصورة والاسم والسعر والسعرات بس
+const card = (it, tag = 'a') => {
+  const f = face(it, it.first);
+  const open = tag === 'a' ? `<a class="item" href="#${it.slug}" data-i="${it.i}">` : `<div class="item" data-i="${it.i}">`;
+  return `${open}<span class="stack">${stampHTML(it)}<span class="cup is-front">${pic(f.img)}</span></span>
+    <span class="words"><b>${esc(f.ar)}</b><span class="en">${esc(f.en)}</span><span class="meta">${priceHTML(it, f)}${calHTML(f)}</span></span></${tag}>`;
+};
+
+const cats = document.getElementById('cats'), menu = document.getElementById('menu');
+cats.innerHTML = MENU.map(s => `<a href="#${s.id}">${esc(s.ar)}</a>`).join('');
+menu.innerHTML = MENU.map(sec => `
+  <section id="${sec.id}">
+    <h2>${esc(sec.ar)} <span class="en">${esc(sec.en)}</span></h2>
+    <div class="grid">${sec.items.map(it => card(it)).join('')}</div>
+    ${sec.id === 'coffee' ? `<div class="addons"><b>إضافات:</b> ${ADDONS.map(a => `${esc(a.ar)} +${esc(a.price)} ر.س (${esc(a.cal)} سعرة)`).join(' · ')}</div>` : ''}
+  </section>`).join('') + '<p class="fine">الأسعار بالريال السعودي · السعرات الحرارية تقريبية</p>';
+
+// شريط الأقسام: يعلّم القسم اللي أنت فيه
+const links = [...cats.querySelectorAll('a')];
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  links.forEach(l => { const on = l.hash === '#' + en.target.id; l.classList.toggle('on', on); if (on) l.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+}), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section').forEach(s => spy.observe(s));
+
+// صفحة المنتج
+const prod = document.getElementById('prod'), pw = prod.querySelector('.pwrap');
+let cur = null, side = null;
+const info = it => {
+  const f = face(it, side);
+  return `<h1 id="ptitle">${esc(f.ar)}</h1><p class="en">${esc(f.en)}</p>`
+    + (it.two ? `<div class="seg" role="group" aria-label="حار أو بارد">${['hot', 'iced'].map(s => `<button type="button" class="${s}" data-side="${s}" aria-pressed="${s === side}">${T[s]}</button>`).join('')}</div>` : '')
+    + (it.desc ? `<p class="desc">${esc(it.desc)}</p>` : '')
+    + (it.note ? `<span class="note">${esc(it.note)}</span>` : '')
+    + (it.sizes ? `<div class="sizes">${it.sizes.map(([k, oz, p]) => `<div><span>${esc(k)}</span><b>${esc(p)}</b><small dir="ltr">${esc(oz)}</small></div>`).join('')}</div>` : '')
+    + `<div class="pmeta">${it.sizes ? '<span class="cal">الأسعار بالريال حسب الحجم</span>' : priceHTML(it, f)}${calHTML(f)}</div>`;
+};
+const showProd = it => {
+  cur = it; side = it.first;
+  const f = face(it, side);
+  const rel = it.sec.items.filter(x => x !== it).slice(0, 4);
+  pw.innerHTML = `<div class="stack">${it.two ? `<span class="stamp ${side}">${T[side]}</span>` : stampHTML(it)}<span class="cup is-front">${pic(f.img)}</span></div>
+    <div class="pinfo">${info(it)}</div>
+    ${rel.length ? `<div class="related"><h3>من ${esc(it.sec.ar)} بعد</h3><div class="grid">${rel.map(x => card(x)).join('')}</div></div>` : ''}`;
+  if (prod.hidden) { prod.hidden = false; document.body.classList.add('locked'); }
+  prod.scrollTop = 0;
+  document.title = f.ar + ' · منيو ويكلي';
+  prod.focus({ preventScroll: true });
+};
+const hideProd = () => {
+  if (prod.hidden) return;
+  prod.hidden = true; document.body.classList.remove('locked'); document.title = 'منيو ويكلي';
+  const el = cur && menu.querySelector(`.item[data-i="${cur.i}"]`);
+  if (el) requestAnimationFrame(() => { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); });
+  cur = null;
+};
+const route = () => {
+  const it = bySlug[location.hash.slice(1)];
+  if (it) showProd(it); else hideProd();
+};
+prod.querySelector('.back').addEventListener('click', () => { location.hash = cur ? cur.sec.id : ''; });
+
+// حار ⇄ بارد داخل صفحة المنتج: الصورة تنزلق، والاسم والسعر والسعرات يتحدثون
+pw.addEventListener('click', e => {
+  const b = e.target.closest('.seg button'); if (!b || b.dataset.side === side || pw.dataset.busy) return;
+  side = b.dataset.side;
+  const st = pw.querySelector('.stack'), a = st.querySelector('.is-front'), stamp = st.querySelector('.stamp');
+  const nb = document.createElement('span'); nb.className = 'cup is-back'; nb.innerHTML = pic(face(cur, side).img); st.appendChild(nb);
+  pw.dataset.busy = 1; void nb.offsetWidth;
+  a.classList.add('to-back'); nb.classList.add('to-front');
+  stamp.textContent = T[side]; stamp.className = `stamp ${side}`; void stamp.offsetWidth; stamp.classList.add('thump');
+  pw.querySelector('.pinfo').innerHTML = info(cur);
+  pw.querySelector(`.seg button[data-side="${side}"]`).focus();
+  document.title = face(cur, side).ar + ' · منيو ويكلي';
+  setTimeout(() => { a.remove(); nb.className = 'cup is-front'; delete pw.dataset.busy; }, calm ? 30 : 640);
+});
+
+// اختر لي: كرت يلف ويتغير كل نص لفة لين يوقف على الاختيار
+const veil = document.getElementById('veil'), vd = veil.querySelector('.item'), opener = document.getElementById('surprise');
+const FLIPS = 11, SPIN_MS = 3000;
+let pick = -1, raf;
+const roll = () => {
+  cancelAnimationFrame(raf);
+  let j; do j = Math.floor(Math.random() * all.length); while (j === pick && all.length > 1);
+  pick = j;
+  const withPic = all.filter(x => face(x, x.first).img && x.i !== pick).map(x => x.i);
+  const seq = [];
+  for (let k = 0; k < FLIPS; k++) { let r; do r = withPic[Math.floor(Math.random() * withPic.length)]; while (r === seq[k - 1] && withPic.length > 1); seq.push(r); }
+  seq.push(pick);
+  const it = all[pick];
+  if (veil.hidden) { veil.hidden = false; document.body.classList.add('locked'); veil.querySelector('.again').focus(); }
+  const tmp = document.createElement('div'); tmp.innerHTML = card(it, 'div');
+  vd.className = 'item spinning'; vd.innerHTML = tmp.firstElementChild.innerHTML;
+  const cup = vd.querySelector('.cup'), stamp = vd.querySelector('.stamp');
+  const show = x => pic(face(x, x.first).img);
+  const land = () => { cup.innerHTML = show(it); cup.style.transform = ''; vd.classList.remove('spinning'); stamp && stamp.classList.add('thump'); };
+  if (calm) return land();
+  let shown = -1; const t0 = performance.now();
+  const frame = t => {
+    const u = Math.min(1, (t - t0) / SPIN_MS), angle = 180 * FLIPS * (1 - (1 - u) ** 3);
+    const k = Math.floor((angle + 90) / 180);
+    if (k !== shown) { shown = k; cup.innerHTML = show(all[seq[k]]); }
+    cup.style.transform = `rotateY(${(angle + 90) % 180 - 90}deg)`;
+    if (u < 1) raf = requestAnimationFrame(frame); else land();
+  };
+  raf = requestAnimationFrame(frame);
+};
+const close = (refocus = true) => { cancelAnimationFrame(raf); veil.hidden = true; document.body.classList.remove('locked'); if (refocus) opener.focus(); };
+opener.addEventListener('click', roll);
+veil.querySelector('.again').addEventListener('click', roll);
+veil.querySelector('.close').addEventListener('click', () => close());
+veil.querySelector('.keep').addEventListener('click', () => { close(false); location.hash = all[pick].slug; });
+
+document.addEventListener('keydown', e => {
+  const box = !veil.hidden ? veil : !prod.hidden ? prod : null;
+  if (!box) return;
+  if (e.key === 'Escape') { if (box === veil) close(); else prod.querySelector('.back').click(); }
+  if (e.key === 'Tab') {
+    const f = [...box.querySelectorAll('button, a[href]')], first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
