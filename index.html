@@ -3,61 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منيو ويكلي </title>
-<meta name="description" content="منيو كافيه ويكلي — مكة، العوالي. قهوة، مشروبات، حلويات ومخبوزات.">
+<title>منيو ويكلي – النسخة 2 (Copy)</title>
+<meta name="description" content="منيو كافيه ويكلي — قهوة، مشروبات، حلويات ومخبوزات.">
 <meta name="theme-color" content="#adb8d6">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="img/logo.png">
-<style>
+<link rel="icon" type="image/png" href="img/logo.png">
+<style id="css">
 /* VOICE: ودود وشبابي، بسيط
    IDEA: كوب ويكلي نفسه — اللافندر فوق، وصور المنتجات بخلفيتها المائلة الكحلي/الأبيض
-   PICTURE: صور المنتجات المربعة بالقطع المائل؛ كل منتج له صفحته بصورة كبيرة ووصفه
-   COLOUR+TYPE: لافندر #ADB8D6، كحلي #342F43، أوف وايت #F2F3ED، زيتوني وكهرماني كلمسات؛ IBM Plex Sans Arabic + Instrument Serif مائل
-   LAYOUT: شعار، شريط أقسام لاصق، شبكة بطاقات (اسم + سعر + سعرات)، صفحة منتج، زر "اختر لي" عائم */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f2f3ed,#16171f);--ink:light-dark(#342f43,#eceef4);--soft:light-dark(#6a6580,#a9acc0);
-  --lav:light-dark(#adb8d6,#2b2f45);--navy:#342f43;--paper:#f2f3ed;--olive:#b6b134;--amber:#ecb153;
-  --card:light-dark(#fff,#1f2130);--line:light-dark(#dfe1e8,#2e3145)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   PICTURE: صور المنتجات المربعة؛ كل منتج له صفحته؛ لوحة تحكم للمالك فقط
+   COLOUR+TYPE: لافندر #ADB8D6، كحلي #342F43، أوف وايت #F2F3ED، زيتوني وكهرماني؛ IBM Plex Sans Arabic + Instrument Serif
+   LAYOUT: شعار، أقسام لاصقة، شبكة بطاقات، صفحة منتج، فوتر بالفروع والحسابات */
+:root{color-scheme:light;--bg:#f2f3ed;--ink:#342f43;--soft:#6a6580;--lav:#adb8d6;--navy:#342f43;--paper:#f2f3ed;--olive:#b6b134;--amber:#ecb153;--card:#fff;--line:#dfe1e8;--red:#b3261e}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 body.locked{overflow:hidden}
 .en{font-family:"Instrument Serif",Georgia,serif;font-style:italic;direction:ltr;unicode-bidi:isolate}
-button{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
 
-<style>
 .hero{background:var(--lav);padding:clamp(28px,6vw,72px) max(5vw,16px) clamp(30px,5vw,56px);text-align:center}
-.hero img{width:min(420px,72vw);height:auto;display:block;margin:0 auto}
-.dk-inv{}
-:root[data-theme=dark] .dk-inv{filter:invert(1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dk-inv{filter:invert(1)}}
+.hero .logo{width:min(420px,72vw);height:auto;display:block;margin:0 auto}
 .hero .tag{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:18px 0 6px}
-.hero .where{display:inline-block;margin-top:14px;font-size:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:99px;padding:4px 14px}
-</style>
-<header class="hero">
-  <img class="dk-inv" src="img/logo.png" alt="كافيه ويكلي" width="700" height="355">
-  <p class="tag en">Same Coffee, Different Weeks</p>
-  <span class="where">مكة – العوالي</span>
-</header>
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chips span{font-size:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:99px;padding:4px 14px}
 
-<style>
 .cats{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .cats .scroll{display:flex;gap:8px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .cats a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:500;min-height:44px;display:flex;align-items:center}
 .cats a.on{background:var(--navy);border-color:var(--navy);color:var(--paper)}
-:root[data-theme=dark] .cats a.on{border-color:#adb8d6}
-</style>
-<nav class="cats" aria-label="أقسام المنيو"><div class="scroll" id="cats"></div></nav>
 
-<style>
 main{max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) 64px}
 section{padding-top:clamp(28px,4vw,48px)}
 h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -91,32 +72,29 @@ a.item:hover{transform:translateY(-3px);box-shadow:0 12px 30px #342f431f}
 .cal{font-size:13px;color:var(--soft);white-space:nowrap}
 .addons{margin-top:28px;background:var(--lav);border-radius:16px;padding:14px 18px;font-size:15px}
 .fine{font-size:13px;color:var(--soft);margin-top:40px;text-align:center}
+.empty{padding:60px 0;text-align:center;color:var(--soft)}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.words{padding:10px 12px 12px}.words b{font-size:16px}.words .en{font-size:15px}.price{font-size:19px}.stamp{font-size:12px;padding:2px 9px;top:8px;inset-inline-start:8px}.meta{flex-wrap:wrap}}
-</style>
-<main id="menu"></main>
 
-<style>
 footer{background:var(--navy);color:var(--paper);text-align:center;padding:clamp(56px,8vw,96px) max(5vw,16px) 140px}
-footer img{width:min(300px,64vw);height:auto;display:block;margin:0 auto;filter:invert(1);opacity:.95}
-footer p{margin:14px 0 0}
-footer .en{font-size:clamp(24px,3.4vw,32px);margin-top:22px}
-footer .loc{display:inline-block;margin-top:18px;border:1.5px solid #f2f3ed55;border-radius:99px;padding:6px 20px}
-</style>
-<footer>
-  <img src="img/logo.png" alt="ويكلي" width="700" height="355">
-  <p class="en">By coffee lovers, for coffee lovers</p>
-  <p class="loc">مكة – العوالي</p>
-</footer>
+footer .logo{width:min(300px,64vw);height:auto;display:block;margin:0 auto;filter:invert(1);opacity:.95}
+footer .en{font-size:clamp(24px,3.4vw,32px);margin:22px 0 0}
+.branches{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:30px auto 0;max-width:900px}
+.branch{border:1.5px solid #f2f3ed44;border-radius:18px;padding:14px 20px;min-width:200px;text-align:center}
+.branch b{display:block;font-size:18px}
+.branch span{display:block;font-size:14px;color:#d6d9e6}
+.branch a{color:var(--paper);font-size:14px;display:inline-block;margin-top:6px}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.social a{color:var(--paper);text-decoration:none;border:1.5px solid #f2f3ed66;border-radius:99px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+.social a:hover{background:#f2f3ed1a}
 
-<style>
 #prod{position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
 #prod[hidden]{display:none}
 #prod:focus{outline:none}
-#prod .bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-#prod .back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
-#prod .bar img{height:34px;width:auto}
+.bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.bar .mini{height:34px;width:auto}
 .pwrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.pwrap .stack{border-radius:24px;box-shadow:0 20px 50px #342f4322}
+.pwrap>.stack{border-radius:24px;box-shadow:0 20px 50px #342f4322}
 .pinfo h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:6px 0 4px;text-wrap:balance}
 .pinfo .en{font-size:clamp(22px,2.6vw,28px);color:var(--soft);margin:0}
 .seg{display:inline-flex;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:4px;gap:4px;margin-top:18px}
@@ -129,25 +107,20 @@ footer .loc{display:inline-block;margin-top:18px;border:1.5px solid #f2f3ed55;bo
 .pmeta .price{font-size:40px}
 .pmeta .cal{font-size:16px}
 .sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
-.sizes div{border:1.5px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px;background:var(--card)}
+.sizes button{border:1.5px solid var(--line);border-radius:14px;text-align:center;padding:10px 4px;background:var(--card);cursor:pointer;min-height:44px}
+.sizes button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--paper)}
+.sizes button[aria-pressed=true] span,.sizes button[aria-pressed=true] small{color:#d6d9e6}
 .sizes b{display:block;font-size:24px;line-height:1.2}
 .sizes span,.sizes small{font-size:13px;color:var(--soft)}
 .related{grid-column:1/-1;border-top:1px solid var(--line);padding-top:28px}
 .related h3{font-size:22px;margin:0 0 16px}
 .related .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
 @media(max-width:760px){.pwrap{grid-template-columns:minmax(0,1fr);gap:22px}.pmeta .price{font-size:34px}.related .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-</style>
-<div id="prod" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
-  <div class="bar">
-    <button class="back" type="button">→ رجوع للمنيو</button>
-    <img class="dk-inv" src="img/logo.png" alt="" width="700" height="355">
-  </div>
-  <div class="pwrap"></div>
-</div>
 
-<style>
-#surprise{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;background:var(--navy);color:var(--paper);border:2px solid #adb8d6;border-radius:99px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 24px #342f4366;min-height:48px;white-space:nowrap}
+#surprise{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;background:var(--navy);color:var(--paper);border:2px solid #adb8d6;border-radius:99px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 24px #342f4366;min-height:48px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 body.locked #surprise{display:none}
+.wstar{width:22px;height:28px;fill:var(--olive);flex:none;margin-block:-6px;transition:transform .4s}
+#surprise:hover .wstar{transform:rotate(-14deg) scale(1.1)}
 #veil{position:fixed;inset:0;z-index:20;background:var(--lav);display:grid;place-items:center;padding:20px;overflow:auto}
 #veil[hidden]{display:none}
 #veil .box{width:min(380px,100%);text-align:center}
@@ -156,99 +129,191 @@ body.locked #surprise{display:none}
 #veil .acts{display:flex;gap:10px;justify-content:center;margin-top:18px}
 #veil .acts button{min-height:48px;border-radius:99px;padding:0 22px;font-weight:700;cursor:pointer;border:2px solid var(--navy)}
 #veil .again{background:var(--navy);color:var(--paper)}
-#veil .keep{background:transparent;color:var(--ink)}
-:root[data-theme=dark] #veil .acts button{border-color:#adb8d6}
+#veil .keep{background:transparent}
 #veil .close{position:absolute;top:12px;inset-inline-end:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);font-size:24px;cursor:pointer}
 #veil h3{margin:0 0 14px;font-size:20px}
-</style>
-<button id="surprise" type="button">محتار؟ خلنا نختار لك ✶</button>
-<div id="veil" role="dialog" aria-modal="true" aria-label="اختيار عشوائي" hidden>
-  <button class="close" type="button" aria-label="إغلاق">×</button>
-  <div class="box">
-    <h3>أبشر، هذا اختيارنا لك</h3>
-    <article class="item"></article>
-    <div class="acts">
-      <button class="again" type="button">↻ مرة ثانية</button>
-      <button class="keep" type="button">افتح المنتج</button>
-    </div>
-  </div>
-</div>
 
-<script src="menu.js"></script>
-<script>
+/* لوحة التحكم */
+#admbtn{position:fixed;top:12px;inset-inline-start:12px;z-index:9;background:var(--navy);color:var(--paper);border:0;border-radius:99px;padding:0 16px;min-height:44px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px #342f4344}
+#admbtn[hidden],body.locked #admbtn{display:none}
+#adm{position:fixed;inset:0;z-index:30;background:#e9ebf1;overflow-y:auto}
+#adm[hidden]{display:none}
+.atop{position:sticky;top:0;z-index:4;background:var(--navy);color:var(--paper);display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(3vw,14px)}
+.atop h1{font-size:19px;margin:0;flex:1}
+.atop .st{font-size:13px;color:#d6d9e6}
+.btn{min-height:44px;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--card)}
+.btn.pri{background:var(--olive);border-color:var(--olive);color:var(--navy)}
+.btn.dark{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.btn.ghost{background:transparent;border-color:#f2f3ed66;color:var(--paper)}
+.btn.del{color:var(--red);border-color:#e6c4c2}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px max(3vw,14px) 0;max-width:1000px;margin:0 auto}
+.tabs button{flex:none;min-height:42px;padding:0 16px;border-radius:12px 12px 0 0;border:0;background:#d9dce6;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card)}
+.apanel{background:var(--card);max-width:1000px;margin:0 auto 80px;padding:18px max(3vw,14px);border-radius:0 0 16px 16px}
+.apanel h3{margin:22px 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
+.apanel h3:first-child{margin-top:0}
+.row{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;flex-wrap:wrap}
+.row.off{opacity:.55}
+.row img,.row .nothumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:linear-gradient(162deg,#342f43 0 30%,#f2f3ed 30.3%)}
+.row .t{flex:1;min-width:140px}
+.row .t b{display:block}
+.row .t small{color:var(--soft)}
+.badge{font-size:12px;background:#f3d6d4;color:var(--red);border-radius:99px;padding:1px 8px;margin-inline-start:6px}
+.fld{display:flex;flex-direction:column;gap:4px;flex:1;min-width:140px}
+.fld label{font-size:13px;font-weight:700;color:var(--soft)}
+.fld input,.fld select,.fld textarea{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;font-size:16px;background:#fff;width:100%}
+.fld textarea{min-height:84px;resize:vertical}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:12px}
+.hint{font-size:13px;color:var(--soft);margin:4px 0 12px}
+.note-ok{background:#eef3d6;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.note-err{background:#f8dfdd;color:var(--red);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+#dlg{position:fixed;inset:0;z-index:40;background:#1b1e2a99;display:grid;place-items:center;padding:16px;overflow-y:auto}
+#dlg[hidden]{display:none}
+.dbox{background:var(--card);border-radius:18px;width:min(720px,100%);padding:20px;max-height:calc(100vh - 32px);overflow-y:auto}
+.dbox h2{font-size:22px;margin:0 0 14px}
+.dacts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start;margin-top:16px;position:sticky;bottom:-20px;background:var(--card);padding:12px 0}
+.sideblk{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.sideblk h4{margin:0 0 10px}
+.imgpick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.imgpick .pv{width:96px;height:96px;border-radius:12px;overflow:hidden;position:relative;flex:none;background:linear-gradient(162deg,#342f43 0 30%,#f2f3ed 30.3%)}
+.imgpick .pv img{width:100%;height:100%;object-fit:cover}
+.crop{display:flex;flex-direction:column;align-items:center;gap:10px}
+.crop canvas{width:min(320px,80vw);height:min(320px,80vw);border-radius:14px;touch-action:none;cursor:grab;background:#eee}
+.crop input[type=range]{width:min(320px,80vw)}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;min-height:44px}
+.chk input{width:20px;height:20px}
+.szrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:8px}
+</style>
+</head>
+<body>
+<script id="menu-data" type="application/json">{"tagline":"Same Coffee, Different Weeks","footerLine":"By coffee lovers, for coffee lovers","logo":{"f":"logo","u":"/_blob/a2c393f7741233fcc6c36676235f3393","ext":"png"},"branches":[{"id":"b1","name":"العوالي","city":"مكة","map":"","hours":"","phone":""}],"social":[],"sections":[{"id":"coffee","ar":"مشروبات القهوة","en":"Coffee Drinks","items":[{"ar":"قهوة اليوم","en":"Coffee of the Day","hot":{"img":{"f":"cod-hot-12","u":"/_blob/792ae3055a0c43ee02049e256b7e905b"}},"iced":{"img":{"f":"cod-iced-12","u":"/_blob/5e0e312e1b8f24de07d1e5428e60d275"}},"cal":3,"sizes":[{"k":"S","oz":"7 oz","price":6,"img":{"hot":{"f":"cod-hot-7","u":"/_blob/4697b59c9320b1b3380a54dd49bc9c3c"},"iced":{"f":"cod-iced-7","u":"/_blob/43152fde59b4547153801fe5be1fbffb"}}},{"k":"M","oz":"9 oz","price":8,"img":null},{"k":"L","oz":"12 oz","price":12,"img":{"hot":{"f":"cod-hot-12","u":"/_blob/792ae3055a0c43ee02049e256b7e905b"},"iced":{"f":"cod-iced-12","u":"/_blob/5e0e312e1b8f24de07d1e5428e60d275"}}},{"k":"XL","oz":"16 oz","price":14,"img":{"hot":{"f":"cod-hot-16","u":"/_blob/8516f9cf72c109fdf084eaa804833705"},"iced":{"f":"cod-iced-16","u":"/_blob/d8c9473c27ae6683cc66238535d9c95c"}}}],"id":"p-coffee-of-the-day"},{"ar":"تركش كوفي","en":"Turkish Coffee","temp":"hot","price":7,"cal":15,"img":{"f":"turkish-coffee","u":"/_blob/0268c6a593efd8c84fe12f30c134abd3"},"id":"p-turkish-coffee"},{"ar":"أمريكانو","en":"Americano","hot":{"ar":"أمريكانو حار","en":"Hot Americano","price":10,"cal":3,"img":{"f":"hot-americano","u":"/_blob/9dc3b1753c7624c46dc9de707ddc1427"}},"iced":{"ar":"أمريكانو بارد","en":"Iced Americano","price":10,"cal":3,"img":{"f":"iced-americano","u":"/_blob/09b11cb6b8126523f94100049cf0bcb3"}},"id":"p-americano"},{"ar":"لاتيه","en":"Latte","hot":{"ar":"لاتيه حار","en":"Latte","price":14,"cal":125,"img":{"f":"latte-hot","u":"/_blob/360606ec2acbe049f7a2f2a5c15f1b92"}},"iced":{"ar":"آيس لاتيه","en":"Iced Latte","price":14,"cal":137,"img":{"f":"latte-iced","u":"/_blob/b7e26b18b9e1081066924a5fd48ab95f"}},"id":"p-latte"},{"ar":"آيس سبانش لاتيه","en":"Iced Spanish Latte","temp":"iced","price":13,"cal":301,"img":{"f":"iced-spanish-latte","u":"/_blob/931bd7c6db36dcada84411a84ecc5198"},"id":"p-iced-spanish-latte"},{"ar":"كورتادو","en":"Cortado","temp":"hot","price":10,"cal":67,"img":{"f":"cortado","u":"/_blob/07e398859d56fae530d3de3088d48663"},"id":"p-cortado"},{"ar":"كابتشينو","en":"Cappuccino","temp":"hot","price":13,"cal":112,"img":{"f":"cappuccino","u":"/_blob/6cf9b9e7c3548519237e5cd65389d391"},"id":"p-cappuccino"},{"ar":"إسبريسو","en":"Espresso","temp":"hot","price":8,"cal":4,"img":{"f":"espresso","u":"/_blob/9344b78bf4685d205335309978fdfbc1"},"id":"p-espresso"},{"ar":"إسبريسو ماكياتو","en":"Espresso Macchiato","temp":"hot","price":9,"cal":15,"img":{"f":"espresso-macchiato","u":"/_blob/54e01f8e0a7846158f2d70eecfaa414f"},"id":"p-espresso-macchiato"}]},{"id":"drinks","ar":"المشروبات","en":"Drinks","items":[{"ar":"آيس هاواي","en":"Ice Haway","temp":"iced","price":17,"cal":60,"img":{"f":"ice-haway","u":"/_blob/0793c5055435bb94d3de6f4e2da7c2e1"},"id":"p-ice-haway"},{"ar":"آيس كركديه","en":"Iced Hibiscus","temp":"iced","price":6,"cal":40,"img":{"f":"iced-hibiscus","u":"/_blob/6efb07bbdc34f2ceb1ca98e6d8c9988c"},"desc":"شاي مثلج بنكهة الكركديه المنعشة، بطعم فاكهي حامض وحلو في الوقت نفسه","id":"p-iced-hibiscus"},{"ar":"ماتشا","en":"Matcha","hot":{"ar":"ماتشا حار","en":"Hot Matcha","price":13,"cal":150,"img":{"f":"hot-matcha","u":"/_blob/1e8363ab8aa761a215de126f1f96148f"}},"iced":{"ar":"ماتشا بارد","en":"Iced Matcha","price":13,"cal":150,"img":{"f":"iced-matcha","u":"/_blob/11515332621a3f0e04e3483a4b571005"}},"id":"p-matcha"},{"ar":"كاتشا ماتشا","en":"Catch a Matcha","temp":"iced","price":17,"cal":78,"img":{"f":"catcha-matcha","u":"/_blob/a7051799c2e0f36d354f1ddf04c0920d"},"id":"p-catch-a-matcha"},{"ar":"ريد سي موهيتو","en":"Red Sea Mojito","temp":"iced","price":14,"cal":52,"img":{"f":"red-sea-mojito","u":"/_blob/f9b808cdc3ed34d54b0b2c481de18ad8"},"id":"p-red-sea-mojito"},{"ar":"آيس تي ليمون","en":"Ice Tea Lemon","temp":"iced","price":15,"cal":51,"img":{"f":"ice-tea-lemon","u":"/_blob/91c30d98d5a57cbbb79c1dafd209f10a"},"id":"p-ice-tea-lemon"},{"ar":"كولا كولد فوم","en":"Cola Cold Foam","temp":"iced","price":12,"cal":70,"img":{"f":"cola-cold-foam","u":"/_blob/87713ee3aeb2ad134e11335fe556485a"},"id":"p-cola-cold-foam"},{"ar":"ألفريدو بارد","en":"Iced Alfredo","temp":"iced","price":12,"cal":180,"img":{"f":"iced-alfredo","u":"/_blob/1ce7d1d476d44ef8baf2c2626794aa8d"},"id":"p-iced-alfredo"}]},{"id":"desserts","ar":"الحلويات","en":"Desserts","items":[{"ar":"مانجو باسك تشيز كيك","en":"Mango Basque Cheesecake","price":19,"cal":326,"img":{"f":"mango-basque","u":"/_blob/94af500dc6b1010fd14b3e4b0b7eb510"},"desc":"تشيز كيك باسك كريمي بقوام ناعم وغني، مع نكهة المانجو المنعشة","id":"p-mango-basque-cheesecake"},{"ar":"تمر","en":"Dates","price":9,"cal":360,"img":{"f":"dates","u":"/_blob/f5b49a81eae6cc1ca35cad72f7852614"},"desc":"3 حبات تمر فاخرة بحشوات وتغطيات متنوعة من الفول السوداني، البيكان، جوز الهند والحليب المحمّص، تجمع بين حلاوة التمر وغنى المكسرات","note":"فول سوداني – بيكان – حليب محموس · الحبات محددة وما تنختار","id":"p-dates"},{"ar":"سنيكرز بودينق","en":"Snickers Pudding","price":15,"cal":379,"img":{"f":"snickers-pudding","u":"/_blob/15a875598992b2890362e0025d4a3285"},"desc":"حلى بودينق بطبقات غنية من الشوكولاتة والكريمة مع لمسات مستوحاة من شوكولاتة السنيكرز","id":"p-snickers-pudding"},{"ar":"ويكلي كيك","en":"Weekly Cake","price":19,"cal":403,"img":{"f":"weekly-cake","u":"/_blob/45140235d29f1494d1271f3a76109af5"},"id":"p-weekly-cake"},{"ar":"كوكيز ويكلي","en":"Weekly Cookies","price":9,"cal":433,"img":{"f":"weekly-cookies","u":"/_blob/18e3955e25be0a8703140a255cfa0eaa"},"desc":"كوكيز طازج بقوام هش من الخارج وطري من الداخل، محضر بنكهة الزبدة مع قطع الشوكولاتة الغنية","id":"p-weekly-cookies"}]},{"id":"bites","ar":"بايتس","en":"Sweet Treats","items":[{"ar":"شوكلت سابليه","en":"Chocolate Sablé","price":16,"cal":356,"img":{"f":"chocolate-sable","u":"/_blob/77bc7c451f386c13d19335f73bbef657"},"desc":"سابليه بالشوكلت بطبقات متناسقة وقوام غني، تجمع بين نعومة الشوكلاته وقوام السابليه الهش","id":"p-chocolate-sable"},{"ar":"بايتس الحليب المحموس","en":"Toasted Milk Bites","price":8,"cal":52,"img":{"f":"toasted-milk-bites","u":"/_blob/aee32bd64d9de8570d8912812d2339a1"},"desc":"قاعدة من الحليب المحموس مغطاة بالشوكلاته، بمزيج متوازن من النكهات","id":"p-toasted-milk-bites"},{"ar":"لايم لوف كيك","en":"Lime Loaf Cake","price":7,"cal":157,"img":{"f":"lime-loaf","u":"/_blob/0697512d31c04fd017fbd217fb91d918"},"desc":"لوف كيك بنكهة الليمون بقوام طري وهش","id":"p-lime-loaf-cake"},{"ar":"كوكونت لوف كيك","en":"Coconut Loaf Cake","price":7,"cal":265,"img":{"f":"coconut-loaf","u":"/_blob/f8c36af01b03a5e1af70b7acf1c95f19"},"desc":"لوف كيك بنكهة جوز الهند، مغطى بالشوكلاته البيضاء ورشة جوز الهند","id":"p-coconut-loaf-cake"},{"ar":"كرات البروتين","en":"Protein Balls","price":8,"cal":51,"img":{"f":"protein-balls","u":"/_blob/1c440b39cba95101c888cadcf4b8198c"},"note":"حبتين","desc":"كرات لذيذة غنية بالبروتين","id":"p-protein-balls"},{"ar":"كورة الفول السوداني","en":"Peanut Ball","price":5,"cal":182,"img":{"f":"peanut-ball","u":"/_blob/50ddcf6c69b5dadc229ff20958e3afc6"},"desc":"كرات بنكهة الفول السوداني الغنية وقوام متماسك","id":"p-peanut-ball"}]},{"id":"pastries","ar":"المخبوزات","en":"Pastries","items":[{"ar":"ميني كروسون ليمون","en":"Mini Lemon Croissant","price":9,"cal":140,"img":{"f":"mini-lemon-croissant","u":"/_blob/798229bf942e49641ad09e49ee80826e"},"note":"تُباع قطعتين · 70 سعرة للحبة","desc":"كرواسون صغير هش وذهبي، محشو ومغطى بلمسة من صوص الليمون المنعش","id":"p-mini-lemon-croissant"},{"ar":"ميني كروسون شوكلت","en":"Mini Chocolate Croissant","price":9,"cal":140,"img":{"f":"mini-chocolate-croissant","u":"/_blob/f9f68378a2b7feaa3ccf9fc1e66a142b"},"note":"تُباع قطعتين · 70 سعرة للحبة","desc":"كرواسون صغير بطبقات هشة وغنية، محشو بالشوكولاتة","id":"p-mini-chocolate-croissant"},{"ar":"ميني كروسون فيتا تشيز","en":"Mini Feta Cheese Croissant","price":9,"cal":140,"img":{"f":"mini-feta-croissant","u":"/_blob/4a924b94b75b8a70b361cd521a8e00e6"},"note":"تُباع قطعتين · 70 سعرة للحبة","desc":"كرواسون صغير هش محشو بجبنة الفيتا الكريمية، بنكهة مالحة وغنية ورشة نعناع","id":"p-mini-feta-cheese-croissant"},{"ar":"تارت السبانخ","en":"Spinach Tart","price":10,"cal":187,"img":{"f":"spinach-tart","u":"/_blob/7acdf5a3f094b4aff587f45bacd4456c"},"desc":"عجينة هشة وحشوة كريمية بالسبانخ والمشروم، بسطح ذهبي محمّر","id":"p-spinach-tart"}]},{"id":"sandwiches","ar":"الساندويتشات","en":"Sandwiches","items":[{"ar":"برتزل دجاج","en":"Bretzel Chicken","price":12,"cal":332,"img":{"f":"bretzel-chicken","u":"/_blob/93acd1781e0bb6c4edfce5fd01be365f"},"desc":"خبز برتزل طري ومحمّر بحشوة الدجاج المتوازنة واللذيذة","id":"p-bretzel-chicken"},{"ar":"برتزل مكس تشيز بيستو","en":"Bretzel Mix Cheese Pesto","price":12,"cal":312,"img":{"f":"bretzel-pesto","u":"/_blob/54a07ac3973a04144534f085790490c4"},"desc":"خبز برتزل طري ومحمّر بحشوة الأجبان والبيستو","id":"p-bretzel-mix-cheese-pesto"},{"ar":"برتزل بيض","en":"Bretzel Egg","price":12,"cal":358,"img":{"f":"bretzel-egg","u":"/_blob/835baed6fcd7b8d086dcb34bee25fc8b"},"desc":"خبز برتزل طري ومحمّر بحشوة البيض مع الخس","id":"p-bretzel-egg"},{"ar":"برتزل تونة هالبينو","en":"Bretzel Tuna Jalapeño","price":12,"cal":398,"img":{"f":"bretzel-tuna","u":"/_blob/41c271e38a6fd5f22b58ceaa4b829c60"},"desc":"خبز برتزل طري ومحمّر بحشوة التونة والهالبينو، بطابع غني وحار شوي","id":"p-bretzel-tuna-jalapen-o"}]}],"addons":[{"ar":"فوم بروتين إضافي","price":10,"cal":137}],"key":{"salt":"PsMq/R2p4th7HJNgT9nQUA==","iv":"9cacMwKkxR5Fcup4","ct":"2eT8fm7PfKFQhR0SSkQLgNvAbv3hz6t2S/Frz0H/2z3wVSbFpnGqTVvgCMT+uDR0pcYsnLFMPGk3mZd62sq6X0qj/Z90nbPa+u1moR8TX3QzRaWTEtouiKnu7nz/fm/fqvGtrio9CpclZRsBjA=="}}</script>
+<script id="app">
 {
+// ───────── البيانات ─────────
+const DATA = JSON.parse(document.getElementById('menu-data').textContent);
+const CSS_SRC = document.getElementById('css').textContent;
+const APP_SRC = document.getElementById('app').textContent;
+const HEAD = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>منيو ويكلي</title>\n<meta name="description" content="منيو كافيه ويكلي — قهوة، مشروبات، حلويات ومخبوزات.">\n<meta name="theme-color" content="#adb8d6">\n<meta name="color-scheme" content="light">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">\n<link rel="icon" type="image/png" href="img/logo.png">\n';
+const SC = '<' + '/script>';
+// الصفحة الكاملة من البيانات — هذا اللي ينحفظ لما تضغط "نشر"
+const page = data => '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n' + HEAD + '<style id="css">' + CSS_SRC + '</style>\n</head>\n<body>\n<script id="menu-data" type="application/json">'
+  + JSON.stringify(data).replace(/</g, '\\u003c') + SC + '\n<script id="app">' + APP_SRC + SC + '\n<' + '/body>\n<' + '/html>\n';
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = u => /^https:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
 const SR = '<small>ر.س</small>';
 const T = { hot: 'حار', iced: 'بارد' };
-const ph = () => '<span class="nopic"><img src="img/logo.png" alt="" loading="lazy"></span>';
-const pic = img => img ? `<img src="img/${esc(img)}.webp" alt="" loading="lazy" decoding="async" width="720" height="720">` : ph();
+const STAR = '<svg class="wstar" viewBox="530 106 72 90" aria-hidden="true"><path d="M 567.078125 141.695312 C 567.078125 141.695312 581.550781 108.464844 589.054688 108.464844 L 575.921875 142.765625 C 575.921875 142.765625 597.894531 124.273438 597.628906 125.078125 C 597.359375 125.882812 585.035156 148.929688 585.035156 148.929688 L 598.96875 151.074219 L 580.746094 160.183594 L 592.804688 181.355469 L 575.117188 169.296875 L 570.027344 194.488281 L 563.59375 174.925781 L 547.78125 183.230469 L 553.679688 168.492188 L 534.921875 175.460938 L 550.730469 157.238281 L 531.703125 140.085938 L 553.410156 140.085938 L 546.710938 111.410156 Z M 567.078125 141.695312"/></svg>';
 
-// كل منتج: وجه حار أو بارد، ورابط خاص فيه
+// صورة: ملف داخل الموقع (img/…) وإذا ما فتح، نفس الصورة من المخزن
+const imgSrc = r => !r ? '' : r.f ? `img/${r.f}.${r.ext || 'webp'}` : (r.u || '');
+const imgTag = (r, cls = '', lazy = true) => r ? `<img${cls ? ` class="${cls}"` : ''} src="${esc(imgSrc(r))}"${r.f && r.u ? ` data-alt="${esc(r.u)}"` : ''} alt=""${lazy ? ' loading="lazy"' : ''} decoding="async">` : '';
+document.addEventListener('error', e => {
+  const t = e.target;
+  if (t.tagName === 'IMG' && t.dataset.alt && !t.dataset.tried) { t.dataset.tried = 1; t.src = t.dataset.alt; }
+}, true);
+const logo = cls => imgTag(DATA.logo, cls, false);
+const pic = r => r ? imgTag(r) : `<span class="nopic">${logo('')}</span>`;
+
+// ───────── هيكل الصفحة ─────────
+document.body.insertAdjacentHTML('afterbegin', `
+<header class="hero">${logo('logo')}<p class="tag en" id="tagline"></p><div class="chips" id="chips"></div></header>
+<nav class="cats" aria-label="أقسام المنيو"><div class="scroll" id="cats"></div></nav>
+<main id="menu"></main>
+<footer>${logo('logo')}<p class="en" id="fline"></p><div class="branches" id="branches"></div><div class="social" id="social"></div></footer>
+<div id="prod" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+  <div class="bar"><button class="back" type="button">→ رجوع للمنيو</button>${logo('mini')}</div>
+  <div class="pwrap"></div>
+</div>
+<button id="surprise" type="button">محتار؟ خلنا نختار لك ${STAR}</button>
+<div id="veil" role="dialog" aria-modal="true" aria-label="اختيار عشوائي" hidden>
+  <button class="close" type="button" aria-label="إغلاق">×</button>
+  <div class="box"><h3>أبشر، هذا اختيارنا لك</h3><article class="item"></article>
+  <div class="acts"><button class="again" type="button">↻ مرة ثانية</button><button class="keep" type="button">افتح المنتج</button></div></div>
+</div>
+<button id="admbtn" type="button" hidden>⚙ لوحة التحكم</button>
+<div id="adm" hidden></div>
+<div id="dlg" role="dialog" aria-modal="true" hidden></div>`);
+
+// ───────── المنيو ─────────
 const face = (it, side) => {
-  const s = side ? it[side] : it;
-  return { ar: s.ar || it.ar, en: s.en || it.en, price: s.price ?? it.price, cal: s.cal ?? it.cal, img: s.img ?? (side ? undefined : it.img), side };
+  const s = side ? (it[side] || {}) : it;
+  return { ar: s.ar || it.ar, en: s.en || it.en, price: s.price ?? it.price, cal: s.cal ?? it.cal, img: side ? s.img : it.img, side };
 };
-const all = [], bySlug = {};
-MENU.forEach(sec => sec.items.forEach(it => {
-  it.sec = sec;
-  it.two = !!(it.hot && it.iced);
-  it.first = it.two ? (it.iced.img && !it.hot.img ? 'iced' : 'hot') : null;
-  let s = 'p-' + it.en.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), n = 2;
-  while (bySlug[s]) s = s.replace(/-\d+$/, '') + '-' + n++;
-  it.slug = s; bySlug[s] = it; it.i = all.push(it) - 1;
-}));
-
-const priceHTML = (it, f) => it.sizes
-  ? `<span class="price"><small>يبدأ من</small> ${esc(Math.min(...it.sizes.map(z => z[2])))} ${SR}</span>`
-  : `<span class="price">${esc(f.price)} ${SR}</span>`;
-const calHTML = f => f.cal != null ? `<span class="cal">${esc(f.cal)} سعرة</span>` : '';
-const stampHTML = it => it.two ? '<span class="stamp both">حار · بارد</span>' : it.temp ? `<span class="stamp ${it.temp}">${T[it.temp]}</span>` : '';
-
-// البطاقة: الصورة والاسم والسعر والسعرات بس
+let all = [], bySlug = {};
+const index = () => {
+  all = []; bySlug = {};
+  DATA.sections.forEach(sec => sec.items.forEach(it => {
+    if (it.hidden) return;
+    it._sec = sec;
+    it._two = !!(it.hot && it.iced);
+    it._first = it._two ? (it.iced.img && !(it.hot && it.hot.img) ? 'iced' : 'hot') : null;
+    bySlug[it.id] = it; it._i = all.push(it) - 1;
+  }));
+};
+const sizePrice = z => Math.min(...z.map(s => +s.price || 0));
+const priceHTML = (it, f) => it.sizes && it.sizes.length
+  ? `<span class="price"><small>يبدأ من</small> ${esc(sizePrice(it.sizes))} ${SR}</span>`
+  : (f.price !== '' && f.price != null ? `<span class="price">${esc(f.price)} ${SR}</span>` : '');
+const calHTML = f => f.cal !== '' && f.cal != null ? `<span class="cal">${esc(f.cal)} سعرة</span>` : '';
+const stampHTML = it => it._two ? '<span class="stamp both">حار · بارد</span>' : it.temp ? `<span class="stamp ${esc(it.temp)}">${T[it.temp] || ''}</span>` : '';
 const card = (it, tag = 'a') => {
-  const f = face(it, it.first);
-  const open = tag === 'a' ? `<a class="item" href="#${it.slug}" data-i="${it.i}">` : `<div class="item" data-i="${it.i}">`;
+  const f = face(it, it._first);
+  const open = tag === 'a' ? `<a class="item" href="#${esc(it.id)}" data-i="${it._i}">` : `<div class="item" data-i="${it._i}">`;
   return `${open}<span class="stack">${stampHTML(it)}<span class="cup is-front">${pic(f.img)}</span></span>
     <span class="words"><b>${esc(f.ar)}</b><span class="en">${esc(f.en)}</span><span class="meta">${priceHTML(it, f)}${calHTML(f)}</span></span></${tag}>`;
 };
-
 const cats = document.getElementById('cats'), menu = document.getElementById('menu');
-cats.innerHTML = MENU.map(s => `<a href="#${s.id}">${esc(s.ar)}</a>`).join('');
-menu.innerHTML = MENU.map(sec => `
-  <section id="${sec.id}">
-    <h2>${esc(sec.ar)} <span class="en">${esc(sec.en)}</span></h2>
-    <div class="grid">${sec.items.map(it => card(it)).join('')}</div>
-    ${sec.id === 'coffee' ? `<div class="addons"><b>إضافات:</b> ${ADDONS.map(a => `${esc(a.ar)} +${esc(a.price)} ر.س (${esc(a.cal)} سعرة)`).join(' · ')}</div>` : ''}
-  </section>`).join('') + '<p class="fine">الأسعار بالريال السعودي · السعرات الحرارية تقريبية</p>';
+let spy;
+const renderMenu = () => {
+  index();
+  document.getElementById('tagline').textContent = DATA.tagline || '';
+  document.getElementById('fline').textContent = DATA.footerLine || '';
+  document.getElementById('chips').innerHTML = (DATA.branches || []).map(b => `<span>${esc([b.city, b.name].filter(Boolean).join(' – '))}</span>`).join('');
+  document.getElementById('branches').innerHTML = (DATA.branches || []).map(b => `<div class="branch"><b>${esc([b.city, b.name].filter(Boolean).join(' – '))}</b>${b.hours ? `<span>${esc(b.hours)}</span>` : ''}${b.phone ? `<span dir="ltr">${esc(b.phone)}</span>` : ''}${safeUrl(b.map) ? `<a href="${esc(safeUrl(b.map))}" target="_blank" rel="noopener">الموقع على الخريطة ↗</a>` : ''}</div>`).join('');
+  document.getElementById('social').innerHTML = (DATA.social || []).filter(s => safeUrl(s.url)).map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label || s.type)}</a>`).join('');
+  const secs = DATA.sections.filter(s => s.items.some(i => !i.hidden));
+  cats.innerHTML = secs.map(s => `<a href="#${esc(s.id)}">${esc(s.ar)}</a>`).join('');
+  menu.innerHTML = secs.length ? secs.map((sec, n) => `
+    <section id="${esc(sec.id)}">
+      <h2>${esc(sec.ar)} <span class="en">${esc(sec.en)}</span></h2>
+      <div class="grid">${sec.items.filter(i => !i.hidden).map(it => card(it)).join('')}</div>
+      ${n === 0 && DATA.addons && DATA.addons.length ? `<div class="addons"><b>إضافات:</b> ${DATA.addons.map(a => `${esc(a.ar)} +${esc(a.price)} ر.س${a.cal !== '' && a.cal != null ? ` (${esc(a.cal)} سعرة)` : ''}`).join(' · ')}</div>` : ''}
+    </section>`).join('') + '<p class="fine">الأسعار بالريال السعودي · السعرات الحرارية تقريبية</p>'
+    : '<p class="empty">المنيو فاضي حاليًا.</p>';
+  if (spy) spy.disconnect();
+  const links = [...cats.querySelectorAll('a')];
+  spy = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    links.forEach(l => { const on = l.hash === '#' + en.target.id; l.classList.toggle('on', on); if (on) l.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  menu.querySelectorAll('section').forEach(s => spy.observe(s));
+};
 
-// شريط الأقسام: يعلّم القسم اللي أنت فيه
-const links = [...cats.querySelectorAll('a')];
-const spy = new IntersectionObserver(es => es.forEach(en => {
-  if (!en.isIntersecting) return;
-  links.forEach(l => { const on = l.hash === '#' + en.target.id; l.classList.toggle('on', on); if (on) l.scrollIntoView({ block: 'nearest', inline: 'center' }); });
-}), { rootMargin: '-40% 0px -55% 0px' });
-document.querySelectorAll('main section').forEach(s => spy.observe(s));
-
-// صفحة المنتج
+// ───────── صفحة المنتج ─────────
 const prod = document.getElementById('prod'), pw = prod.querySelector('.pwrap');
-let cur = null, side = null;
+let cur = null, side = null, size = 0, shownImg = null;
+const sizeImg = () => cur.sizes && cur.sizes[size] && cur.sizes[size].img && cur.sizes[size].img[side];
+const imgNow = () => sizeImg() || shownImg || face(cur, side).img;
 const info = it => {
-  const f = face(it, side);
+  const f = face(it, side), z = it.sizes && it.sizes[size];
   return `<h1 id="ptitle">${esc(f.ar)}</h1><p class="en">${esc(f.en)}</p>`
-    + (it.two ? `<div class="seg" role="group" aria-label="حار أو بارد">${['hot', 'iced'].map(s => `<button type="button" class="${s}" data-side="${s}" aria-pressed="${s === side}">${T[s]}</button>`).join('')}</div>` : '')
+    + (it._two ? `<div class="seg" role="group" aria-label="حار أو بارد">${['hot', 'iced'].map(s => `<button type="button" class="${s}" data-side="${s}" aria-pressed="${s === side}">${T[s]}</button>`).join('')}</div>` : '')
     + (it.desc ? `<p class="desc">${esc(it.desc)}</p>` : '')
     + (it.note ? `<span class="note">${esc(it.note)}</span>` : '')
-    + (it.sizes ? `<div class="sizes">${it.sizes.map(([k, oz, p]) => `<div><span>${esc(k)}</span><b>${esc(p)}</b><small dir="ltr">${esc(oz)}</small></div>`).join('')}</div>` : '')
-    + `<div class="pmeta">${it.sizes ? '<span class="cal">الأسعار بالريال حسب الحجم</span>' : priceHTML(it, f)}${calHTML(f)}</div>`;
+    + (it.sizes && it.sizes.length ? `<div class="sizes" role="group" aria-label="الحجم">${it.sizes.map((s, n) => `<button type="button" data-size="${n}" aria-pressed="${n === size}"><span>${esc(s.k)}</span><b>${esc(s.price)}</b><small dir="ltr">${esc(s.oz)}</small></button>`).join('')}</div>` : '')
+    + `<div class="pmeta">${z ? `<span class="price">${esc(z.price)} ${SR}</span><span class="cal" dir="ltr">${esc(z.k)}${z.oz ? ' · ' + esc(z.oz) : ''}</span>` : priceHTML(it, f)}${calHTML(f)}</div>`;
 };
 const showProd = it => {
-  cur = it; side = it.first;
-  const f = face(it, side);
-  const rel = it.sec.items.filter(x => x !== it).slice(0, 4);
-  pw.innerHTML = `<div class="stack">${it.two ? `<span class="stamp ${side}">${T[side]}</span>` : stampHTML(it)}<span class="cup is-front">${pic(f.img)}</span></div>
+  cur = it; side = it._first; size = 0; shownImg = null;
+  const f = face(it, side), img = imgNow(); shownImg = img;
+  const rel = it._sec.items.filter(x => x !== it && !x.hidden).slice(0, 4);
+  pw.innerHTML = `<div class="stack">${it._two ? `<span class="stamp ${side}">${T[side]}</span>` : stampHTML(it)}<span class="cup is-front">${pic(img)}</span></div>
     <div class="pinfo">${info(it)}</div>
-    ${rel.length ? `<div class="related"><h3>من ${esc(it.sec.ar)} بعد</h3><div class="grid">${rel.map(x => card(x)).join('')}</div></div>` : ''}`;
+    ${rel.length ? `<div class="related"><h3>من ${esc(it._sec.ar)} بعد</h3><div class="grid">${rel.map(x => card(x)).join('')}</div></div>` : ''}`;
   if (prod.hidden) { prod.hidden = false; document.body.classList.add('locked'); }
   prod.scrollTop = 0;
   document.title = f.ar + ' · منيو ويكلي';
@@ -257,80 +322,507 @@ const showProd = it => {
 const hideProd = () => {
   if (prod.hidden) return;
   prod.hidden = true; document.body.classList.remove('locked'); document.title = 'منيو ويكلي';
-  const el = cur && menu.querySelector(`.item[data-i="${cur.i}"]`);
+  const el = cur && menu.querySelector(`.item[data-i="${cur._i}"]`);
   if (el) requestAnimationFrame(() => { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); });
   cur = null;
 };
-const route = () => {
-  const it = bySlug[location.hash.slice(1)];
-  if (it) showProd(it); else hideProd();
-};
-prod.querySelector('.back').addEventListener('click', () => { location.hash = cur ? cur.sec.id : ''; });
-
-// حار ⇄ بارد داخل صفحة المنتج: الصورة تنزلق، والاسم والسعر والسعرات يتحدثون
-pw.addEventListener('click', e => {
-  const b = e.target.closest('.seg button'); if (!b || b.dataset.side === side || pw.dataset.busy) return;
-  side = b.dataset.side;
-  const st = pw.querySelector('.stack'), a = st.querySelector('.is-front'), stamp = st.querySelector('.stamp');
-  const nb = document.createElement('span'); nb.className = 'cup is-back'; nb.innerHTML = pic(face(cur, side).img); st.appendChild(nb);
+prod.querySelector('.back').addEventListener('click', () => { location.hash = cur ? cur._sec.id : ''; });
+const swapTo = img => {
+  if (img === shownImg) return;
+  shownImg = img;
+  const st = pw.querySelector('.stack'), a = st.querySelector('.is-front');
+  const nb = document.createElement('span'); nb.className = 'cup is-back'; nb.innerHTML = pic(img); st.appendChild(nb);
   pw.dataset.busy = 1; void nb.offsetWidth;
   a.classList.add('to-back'); nb.classList.add('to-front');
-  stamp.textContent = T[side]; stamp.className = `stamp ${side}`; void stamp.offsetWidth; stamp.classList.add('thump');
-  pw.querySelector('.pinfo').innerHTML = info(cur);
-  pw.querySelector(`.seg button[data-side="${side}"]`).focus();
-  document.title = face(cur, side).ar + ' · منيو ويكلي';
   setTimeout(() => { a.remove(); nb.className = 'cup is-front'; delete pw.dataset.busy; }, calm ? 30 : 640);
+};
+pw.addEventListener('click', e => {
+  if (pw.dataset.busy) return;
+  const b = e.target.closest('.seg button, .sizes button'); if (!b) return;
+  let sel;
+  if (b.dataset.side) {
+    if (b.dataset.side === side) return;
+    side = b.dataset.side; sel = `.seg button[data-side="${side}"]`;
+    const stamp = pw.querySelector('.stack .stamp');
+    stamp.textContent = T[side]; stamp.className = `stamp ${side}`; void stamp.offsetWidth; stamp.classList.add('thump');
+    swapTo(sizeImg() || face(cur, side).img);
+  } else {
+    if (+b.dataset.size === size) return;
+    size = +b.dataset.size; sel = `.sizes button[data-size="${size}"]`;
+    swapTo(imgNow());
+  }
+  pw.querySelector('.pinfo').innerHTML = info(cur);
+  pw.querySelector(sel).focus();
+  document.title = face(cur, side).ar + ' · منيو ويكلي';
 });
 
-// اختر لي: كرت يلف ويتغير كل نص لفة لين يوقف على الاختيار
+// ───────── اختر لي ─────────
 const veil = document.getElementById('veil'), vd = veil.querySelector('.item'), opener = document.getElementById('surprise');
 const FLIPS = 11, SPIN_MS = 3000;
 let pick = -1, raf;
 const roll = () => {
+  if (!all.length) return;
   cancelAnimationFrame(raf);
   let j; do j = Math.floor(Math.random() * all.length); while (j === pick && all.length > 1);
   pick = j;
-  const withPic = all.filter(x => face(x, x.first).img && x.i !== pick).map(x => x.i);
+  const withPic = all.filter(x => face(x, x._first).img && x._i !== pick).map(x => x._i);
   const seq = [];
-  for (let k = 0; k < FLIPS; k++) { let r; do r = withPic[Math.floor(Math.random() * withPic.length)]; while (r === seq[k - 1] && withPic.length > 1); seq.push(r); }
+  for (let k = 0; k < FLIPS; k++) { let r = withPic.length ? withPic[Math.floor(Math.random() * withPic.length)] : pick; seq.push(r); }
   seq.push(pick);
   const it = all[pick];
   if (veil.hidden) { veil.hidden = false; document.body.classList.add('locked'); veil.querySelector('.again').focus(); }
   const tmp = document.createElement('div'); tmp.innerHTML = card(it, 'div');
   vd.className = 'item spinning'; vd.innerHTML = tmp.firstElementChild.innerHTML;
-  const cup = vd.querySelector('.cup'), stamp = vd.querySelector('.stamp');
-  const show = x => pic(face(x, x.first).img);
-  const land = () => { cup.innerHTML = show(it); cup.style.transform = ''; vd.classList.remove('spinning'); stamp && stamp.classList.add('thump'); };
+  const cupEl = vd.querySelector('.cup'), stamp = vd.querySelector('.stamp');
+  const show = x => pic(face(x, x._first).img);
+  const land = () => { cupEl.innerHTML = show(it); cupEl.style.transform = ''; vd.classList.remove('spinning'); stamp && stamp.classList.add('thump'); };
   if (calm) return land();
   let shown = -1; const t0 = performance.now();
   const frame = t => {
     const u = Math.min(1, (t - t0) / SPIN_MS), angle = 180 * FLIPS * (1 - (1 - u) ** 3);
     const k = Math.floor((angle + 90) / 180);
-    if (k !== shown) { shown = k; cup.innerHTML = show(all[seq[k]]); }
-    cup.style.transform = `rotateY(${(angle + 90) % 180 - 90}deg)`;
+    if (k !== shown) { shown = k; cupEl.innerHTML = show(all[seq[k]]); }
+    cupEl.style.transform = `rotateY(${(angle + 90) % 180 - 90}deg)`;
     if (u < 1) raf = requestAnimationFrame(frame); else land();
   };
   raf = requestAnimationFrame(frame);
 };
-const close = (refocus = true) => { cancelAnimationFrame(raf); veil.hidden = true; document.body.classList.remove('locked'); if (refocus) opener.focus(); };
+const closeVeil = (refocus = true) => { cancelAnimationFrame(raf); veil.hidden = true; document.body.classList.remove('locked'); if (refocus) opener.focus(); };
 opener.addEventListener('click', roll);
 veil.querySelector('.again').addEventListener('click', roll);
-veil.querySelector('.close').addEventListener('click', () => close());
-veil.querySelector('.keep').addEventListener('click', () => { close(false); location.hash = all[pick].slug; });
+veil.querySelector('.close').addEventListener('click', () => closeVeil());
+veil.querySelector('.keep').addEventListener('click', () => { closeVeil(false); location.hash = all[pick].id; });
 
+// ───────── لوحة التحكم (للمالك والمحررين فقط) ─────────
+const adm = document.getElementById('adm'), dlg = document.getElementById('dlg'), admbtn = document.getElementById('admbtn');
+let ART = null, ASSETS = null, isEditor = false;
+const GH = !(window.claude && claude.use);
+const REPO = 'shouqak/weekly-munee', BRANCH = 'main', TKEY = 'weekly-gh-token', SKEY = 'weekly-in', PW = 'admin-weekly';
+let D = null, tab = 'products', msg = null, busy = false;
+const clone = o => JSON.parse(JSON.stringify(o, (k, v) => k.startsWith('_') ? undefined : v));
+const dirty = () => D && JSON.stringify(clone(D)) !== JSON.stringify(clone(DATA));
+const uid = p => p + '-' + Math.random().toString(36).slice(2, 8);
+const slugOf = (en, used) => {
+  let s = 'p-' + String(en || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (s === 'p-') s = uid('p');
+  let t = s, n = 2; while (used.has(t)) t = s + '-' + n++;
+  return t;
+};
+const num = v => v === '' || v == null ? '' : (isNaN(+v) ? '' : +v);
+const thumb = r => r ? imgTag(r, '', true) : '<span class="nothumb"></span>';
+const SOCIAL = [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['snapchat', 'Snapchat'], ['x', 'X'], ['whatsapp', 'واتساب'], ['website', 'الموقع'], ['other', 'أخرى']];
+
+const openAdmin = () => {
+  if (!isEditor) return;
+  if (!D) {
+    D = clone(DATA);
+    try { const s = sessionStorage.getItem('weekly-draft'); if (s && s !== JSON.stringify(clone(DATA))) { D = JSON.parse(s); msg = ['ok', 'رجعت لك التعديلات اللي ما انحفظت من قبل.']; } else sessionStorage.removeItem('weekly-draft'); } catch (e) {}
+  }
+  adm.hidden = false; document.body.classList.add('locked'); renderAdmin();
+};
+const closeAdmin = () => { adm.hidden = true; document.body.classList.remove('locked'); if (location.hash === '#admin-weekly') history.replaceState(null, '', location.pathname + location.search); };
+const stash = () => { try { if (dirty()) sessionStorage.setItem('weekly-draft', JSON.stringify(clone(D))); else sessionStorage.removeItem('weekly-draft'); } catch (e) {} };
+
+const panels = {
+  products: () => D.sections.map((sec, si) => `
+    <h3>${esc(sec.ar)} <small style="color:var(--soft);font-weight:400">(${sec.items.length})</small></h3>
+    ${sec.items.map((it, ii) => {
+      const f = face(it, it.hot && it.iced ? (it.hot.img ? 'hot' : 'iced') : null);
+      const pr = it.sizes && it.sizes.length ? 'يبدأ من ' + sizePrice(it.sizes) : it.hot && it.iced ? [it.hot.price, it.iced.price].filter(v => v !== '' && v != null).join(' / ') : (it.price ?? '');
+      return `<div class="row${it.hidden ? ' off' : ''}">${thumb(f.img)}<div class="t"><b>${esc(it.ar)}${it.hidden ? '<span class="badge">مخفي</span>' : ''}</b><small>${esc(it.en || '')} · ${esc(pr)} ر.س</small></div>
+        <button class="btn sm" data-act="up" data-s="${si}" data-i="${ii}" ${ii === 0 ? 'disabled' : ''} aria-label="فوق">↑</button>
+        <button class="btn sm" data-act="down" data-s="${si}" data-i="${ii}" ${ii === sec.items.length - 1 ? 'disabled' : ''} aria-label="تحت">↓</button>
+        <button class="btn sm" data-act="hide" data-s="${si}" data-i="${ii}">${it.hidden ? 'إظهار' : 'إخفاء'}</button>
+        <button class="btn sm dark" data-act="edit" data-s="${si}" data-i="${ii}">تعديل</button></div>`;
+    }).join('') || '<p class="hint">ما فيه منتجات في هذا القسم.</p>'}
+    <button class="btn sm" data-act="add" data-s="${si}">+ منتج في ${esc(sec.ar)}</button>`).join('') || '<p class="hint">أضف قسم أول من تبويب الأقسام.</p>',
+  sections: () => `<p class="hint">ترتيب الأقسام هنا هو ترتيبها في المنيو. القسم الأول تطلع تحته الإضافات.</p>` + D.sections.map((s, i) => `
+    <div class="row"><div class="fld"><label>الاسم بالعربي</label><input data-f="sec.ar" data-i="${i}" value="${esc(s.ar)}"></div>
+    <div class="fld"><label>الاسم بالإنجليزي</label><input data-f="sec.en" data-i="${i}" value="${esc(s.en)}" dir="ltr"></div>
+    <button class="btn sm" data-act="sup" data-i="${i}" ${i === 0 ? 'disabled' : ''} aria-label="فوق">↑</button>
+    <button class="btn sm" data-act="sdown" data-i="${i}" ${i === D.sections.length - 1 ? 'disabled' : ''} aria-label="تحت">↓</button>
+    <button class="btn sm del" data-act="sdel" data-i="${i}">حذف</button></div>`).join('') + '<button class="btn sm" data-act="sadd">+ قسم جديد</button>',
+  branches: () => `<p class="hint">الفروع تطلع فوق تحت الشعار وفي الفوتر. رابط الخريطة لازم يبدأ بـ https://</p>` + (D.branches || []).map((b, i) => `
+    <div class="sideblk"><div class="fgrid">
+      <div class="fld"><label>المدينة</label><input data-f="br.city" data-i="${i}" value="${esc(b.city)}"></div>
+      <div class="fld"><label>اسم الفرع / الحي</label><input data-f="br.name" data-i="${i}" value="${esc(b.name)}"></div>
+      <div class="fld"><label>أوقات العمل</label><input data-f="br.hours" data-i="${i}" value="${esc(b.hours)}" placeholder="مثال: يوميًا 6ص – 12م"></div>
+      <div class="fld"><label>رقم التواصل</label><input data-f="br.phone" data-i="${i}" value="${esc(b.phone)}" dir="ltr"></div>
+      <div class="fld" style="grid-column:1/-1"><label>رابط الخريطة</label><input data-f="br.map" data-i="${i}" value="${esc(b.map)}" dir="ltr" placeholder="https://maps.app.goo.gl/…"></div>
+    </div><button class="btn sm del" data-act="bdel" data-i="${i}">حذف الفرع</button></div>`).join('') + '<button class="btn sm" data-act="badd">+ فرع جديد</button>',
+  social: () => `<p class="hint">الحسابات تطلع أزرار في آخر الصفحة. الرابط لازم يبدأ بـ https://</p>` + (D.social || []).map((s, i) => `
+    <div class="row"><div class="fld" style="max-width:180px"><label>المنصة</label><select data-f="so.type" data-i="${i}">${SOCIAL.map(([v, l]) => `<option value="${v}" ${s.type === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="fld"><label>الاسم اللي يطلع على الزر</label><input data-f="so.label" data-i="${i}" value="${esc(s.label)}"></div>
+    <div class="fld" style="flex:2"><label>الرابط</label><input data-f="so.url" data-i="${i}" value="${esc(s.url)}" dir="ltr" placeholder="https://instagram.com/…"></div>
+    <button class="btn sm del" data-act="sodel" data-i="${i}">حذف</button></div>`).join('') + '<button class="btn sm" data-act="soadd">+ حساب جديد</button>',
+  general: () => `<div class="fgrid">
+      <div class="fld"><label>الجملة تحت الشعار</label><input data-f="g.tagline" value="${esc(D.tagline)}" dir="ltr"></div>
+      <div class="fld"><label>الجملة في الفوتر</label><input data-f="g.footerLine" value="${esc(D.footerLine)}" dir="ltr"></div></div>
+    <h3>الإضافات</h3><p class="hint">تطلع تحت أول قسم في المنيو.</p>` + (D.addons || []).map((a, i) => `
+    <div class="row"><div class="fld"><label>الاسم</label><input data-f="ad.ar" data-i="${i}" value="${esc(a.ar)}"></div>
+    <div class="fld" style="max-width:120px"><label>السعر</label><input data-f="ad.price" data-i="${i}" value="${esc(a.price)}" inputmode="decimal"></div>
+    <div class="fld" style="max-width:120px"><label>السعرات</label><input data-f="ad.cal" data-i="${i}" value="${esc(a.cal)}" inputmode="numeric"></div>
+    <button class="btn sm del" data-act="addel" data-i="${i}">حذف</button></div>`).join('') + '<button class="btn sm" data-act="adadd">+ إضافة</button>'
+    + (GH ? '<h3>كلمة سر لوحة التحكم</h3><button class="btn sm" data-act="pw">تغيير كلمة السر</button>' : '')
+};
+const TABS = [['products', 'المنتجات'], ['sections', 'الأقسام'], ['branches', 'الفروع'], ['social', 'التواصل'], ['general', 'عام والإضافات']];
+const renderAdmin = () => {
+  const d = dirty();
+  adm.innerHTML = `<div class="atop"><h1>لوحة تحكم المنيو</h1>
+    <span class="st" aria-live="polite">${busy ? 'جاري النشر…' : d ? 'فيه تعديلات ما انحفظت' : 'كل شي محفوظ'}</span>
+    <button class="btn ghost" data-act="discard" ${d && !busy ? '' : 'disabled'}>تراجع عن التعديلات</button>
+    <button class="btn pri" data-act="publish" ${d && !busy ? '' : 'disabled'}>حفظ ونشر</button>
+    <button class="btn ghost" data-act="close">رجوع للمنيو</button>${GH ? '<button class="btn ghost" data-act="logout">خروج</button>' : ''}</div>
+    <div class="tabs" role="tablist">${TABS.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join('')}</div>
+    <div class="apanel">${msg ? `<p class="${msg[0] === 'err' ? 'note-err' : 'note-ok'}">${esc(msg[1])}</p>` : ''}${panels[tab]()}</div>`;
+};
+const move = (arr, i, d) => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; };
+adm.addEventListener('input', e => {
+  const el = e.target, f = el.dataset.f; if (!f) return;
+  const [grp, key] = f.split('.'), i = +el.dataset.i, v = el.value;
+  if (grp === 'sec') D.sections[i][key] = v;
+  else if (grp === 'br') D.branches[i][key] = v;
+  else if (grp === 'so') { D.social[i][key] = v; if (key === 'type') { const l = SOCIAL.find(s => s[0] === v); if (l && !D.social[i].label) D.social[i].label = l[1]; } }
+  else if (grp === 'g') D[key] = v;
+  else if (grp === 'ad') D.addons[i][key] = key === 'ar' ? v : num(v);
+  stash();
+  const st = adm.querySelector('.st'); if (st) st.textContent = dirty() ? 'فيه تعديلات ما انحفظت' : 'كل شي محفوظ';
+  adm.querySelectorAll('[data-act=publish],[data-act=discard]').forEach(b => b.disabled = !dirty() || busy);
+});
+adm.addEventListener('change', e => { if (e.target.tagName === 'SELECT') renderAdmin(); });
+adm.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; msg = null; renderAdmin(); return; }
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const a = b.dataset.act, si = +b.dataset.s, i = +(b.dataset.i ?? -1);
+  msg = null;
+  if (a === 'close') { closeAdmin(); return; }
+  if (a === 'pw') { changePw(); return; }
+  if (a === 'logout') { try { localStorage.removeItem(TKEY); sessionStorage.removeItem(SKEY); } catch (e) {} isEditor = false; ART = ASSETS = null; closeAdmin(); return; }
+  if (a === 'publish') { publishNow(); return; }
+  if (a === 'discard') { confirmBox('تتراجع عن كل التعديلات اللي ما انحفظت؟', 'تراجع', () => { D = clone(DATA); stash(); renderAdmin(); }); return; }
+  if (a === 'up' || a === 'down') move(D.sections[si].items, i, a === 'up' ? -1 : 1);
+  else if (a === 'hide') D.sections[si].items[i].hidden = !D.sections[si].items[i].hidden;
+  else if (a === 'edit') { editItem(si, i); return; }
+  else if (a === 'add') { editItem(si, -1); return; }
+  else if (a === 'sup' || a === 'sdown') move(D.sections, i, a === 'sup' ? -1 : 1);
+  else if (a === 'sadd') D.sections.push({ id: uid('sec'), ar: 'قسم جديد', en: '', items: [] });
+  else if (a === 'sdel') {
+    if (D.sections[i].items.length) { msg = ['err', `قسم "${D.sections[i].ar}" فيه منتجات. احذفها أو انقلها لقسم ثاني أول.`]; }
+    else D.sections.splice(i, 1);
+  }
+  else if (a === 'badd') (D.branches = D.branches || []).push({ id: uid('b'), city: '', name: '', hours: '', phone: '', map: '' });
+  else if (a === 'bdel') { confirmBox('تحذف هذا الفرع؟', 'حذف', () => { D.branches.splice(i, 1); stash(); renderAdmin(); }); return; }
+  else if (a === 'soadd') (D.social = D.social || []).push({ type: 'instagram', label: 'Instagram', url: '' });
+  else if (a === 'sodel') D.social.splice(i, 1);
+  else if (a === 'adadd') (D.addons = D.addons || []).push({ ar: '', price: '', cal: '' });
+  else if (a === 'addel') D.addons.splice(i, 1);
+  stash(); renderAdmin();
+});
+
+// نافذة تأكيد بسيطة
+const confirmBox = (text, yes, fn) => {
+  dlg.innerHTML = `<div class="dbox" style="max-width:420px"><h2>${esc(text)}</h2><div class="dacts"><button class="btn del" data-c="y">${esc(yes)}</button><button class="btn" data-c="n">إلغاء</button></div></div>`;
+  dlg.hidden = false; dlg.querySelector('[data-c=n]').focus();
+  dlg.onclick = e => { const c = e.target.closest('[data-c]'); if (!c && e.target !== dlg) return; dlg.hidden = true; dlg.onclick = null; if (c && c.dataset.c === 'y') fn(); };
+};
+
+// ───── تعديل منتج ─────
+let E = null; // نسخة المنتج اللي ينعدل
+const editItem = (si, ii) => {
+  const src = ii >= 0 ? D.sections[si].items[ii] : { ar: '', en: '', desc: '', note: '', price: '', cal: '' };
+  E = { si, ii, newSi: si, it: clone(src) };
+  E.mode = E.it.hot && E.it.iced ? 'both' : E.it.temp || 'none';
+  E.hasSizes = !!(E.it.sizes && E.it.sizes.length);
+  renderEdit();
+};
+const sideBlk = (k, label) => {
+  const s = E.it[k] || {};
+  return `<div class="sideblk"><h4>${label}</h4><div class="fgrid">
+    <div class="fld"><label>اسم مختلف بالعربي (اختياري)</label><input data-e="${k}.ar" value="${esc(s.ar)}" placeholder="${esc(E.it.ar)}"></div>
+    <div class="fld"><label>اسم مختلف بالإنجليزي (اختياري)</label><input data-e="${k}.en" value="${esc(s.en)}" dir="ltr"></div>
+    ${E.hasSizes ? '' : `<div class="fld"><label>السعر (ر.س)</label><input data-e="${k}.price" value="${esc(s.price)}" inputmode="decimal"></div>`}
+    <div class="fld"><label>السعرات</label><input data-e="${k}.cal" value="${esc(s.cal)}" inputmode="numeric"></div></div>
+    ${imgPicker(k + '.img', s.img)}</div>`;
+};
+const imgPicker = (key, r) => `<div class="imgpick"><span class="pv">${r ? imgTag(r, '', false) : ''}</span>
+  <label class="btn sm" style="display:inline-flex;align-items:center">${r ? 'تغيير الصورة' : 'رفع صورة'}<input type="file" accept="image/*" data-img="${key}" hidden></label>
+  ${r ? `<button type="button" class="btn sm del" data-rmimg="${key}">إزالة الصورة</button>` : ''}</div>`;
+const renderEdit = (err) => {
+  const it = E.it;
+  dlg.innerHTML = `<div class="dbox"><h2>${E.ii >= 0 ? 'تعديل منتج' : 'منتج جديد'}</h2>${err ? `<p class="note-err">${esc(err)}</p>` : ''}
+    <div class="fgrid">
+      <div class="fld"><label>الاسم بالعربي *</label><input data-e="ar" value="${esc(it.ar)}"></div>
+      <div class="fld"><label>الاسم بالإنجليزي</label><input data-e="en" value="${esc(it.en)}" dir="ltr"></div>
+      <div class="fld"><label>القسم</label><select data-e="_sec">${D.sections.map((s, i) => `<option value="${i}" ${i === E.newSi ? 'selected' : ''}>${esc(s.ar)}</option>`).join('')}</select></div>
+      <div class="fld"><label>حار أو بارد</label><select data-e="_mode">${[['none', 'بدون'], ['hot', 'حار'], ['iced', 'بارد'], ['both', 'حار وبارد']].map(([v, l]) => `<option value="${v}" ${E.mode === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    </div>
+    <div class="fld" style="margin-bottom:12px"><label>الوصف (يطلع في صفحة المنتج)</label><textarea data-e="desc">${esc(it.desc)}</textarea></div>
+    <div class="fld" style="margin-bottom:12px"><label>ملاحظة صغيرة (اختياري)</label><input data-e="note" value="${esc(it.note)}" placeholder="مثال: تُباع قطعتين"></div>
+    <label class="chk"><input type="checkbox" data-e="_sizes" ${E.hasSizes ? 'checked' : ''}> له أحجام بأسعار مختلفة</label>
+    ${E.hasSizes ? `<div class="sideblk"><h4>الأحجام</h4>${(it.sizes || []).map((z, n) => `<div class="szrow">
+      <div class="fld"><label>الحجم</label><input data-z="k" data-n="${n}" value="${esc(z.k)}" dir="ltr"></div>
+      <div class="fld"><label>السعة</label><input data-z="oz" data-n="${n}" value="${esc(z.oz)}" dir="ltr"></div>
+      <div class="fld"><label>السعر</label><input data-z="price" data-n="${n}" value="${esc(z.price)}" inputmode="decimal"></div>
+      <button type="button" class="btn sm del" data-zdel="${n}" aria-label="حذف الحجم">×</button></div>`).join('')}
+      <button type="button" class="btn sm" data-zadd>+ حجم</button></div>` : ''}
+    ${E.mode === 'both' ? sideBlk('hot', 'النسخة الحارة') + sideBlk('iced', 'النسخة الباردة') : `<div class="fgrid">
+      ${E.hasSizes ? '' : `<div class="fld"><label>السعر (ر.س) *</label><input data-e="price" value="${esc(it.price)}" inputmode="decimal"></div>`}
+      <div class="fld"><label>السعرات</label><input data-e="cal" value="${esc(it.cal)}" inputmode="numeric"></div></div>
+      <div class="sideblk"><h4>الصورة</h4>${imgPicker('img', it.img)}</div>`}
+    <label class="chk"><input type="checkbox" data-e="hidden" ${it.hidden ? 'checked' : ''}> مخفي من المنيو (مثلًا خلص)</label>
+    <div class="dacts"><button class="btn dark" data-d="ok">تم</button><button class="btn" data-d="cancel">إلغاء</button>
+    ${E.ii >= 0 ? '<button class="btn del" data-d="del">حذف المنتج</button>' : ''}</div></div>`;
+  dlg.hidden = false; dlg.onclick = null;
+};
+const setPath = (o, path, v) => { const ks = path.split('.'); let x = o; ks.slice(0, -1).forEach(k => x = x[k] = x[k] || {}); x[ks[ks.length - 1]] = v; };
+const getPath = (o, path) => path.split('.').reduce((x, k) => x && x[k], o);
+dlg.addEventListener('input', e => {
+  if (!E) return;
+  const el = e.target;
+  if (el.dataset.z) { E.it.sizes[+el.dataset.n][el.dataset.z] = el.dataset.z === 'price' ? num(el.value) : el.value; return; }
+  const k = el.dataset.e; if (!k || k.startsWith('_') || el.type === 'checkbox') return;
+  setPath(E.it, k, /(^|\.)(price|cal)$/.test(k) ? num(el.value) : el.value);
+});
+dlg.addEventListener('change', e => {
+  if (!E) return;
+  const el = e.target, k = el.dataset.e;
+  if (k === '_sec') E.newSi = +el.value;
+  else if (k === '_mode') { E.mode = el.value; if (E.mode === 'both') { E.it.hot = E.it.hot || { price: E.it.price, cal: E.it.cal, img: E.it.img }; E.it.iced = E.it.iced || { price: E.it.price, cal: E.it.cal }; } renderEdit(); }
+  else if (k === '_sizes') { E.hasSizes = el.checked; if (E.hasSizes && !(E.it.sizes && E.it.sizes.length)) E.it.sizes = [{ k: 'S', oz: '', price: E.it.price || '' }]; renderEdit(); }
+  else if (k === 'hidden') E.it.hidden = el.checked;
+  else if (el.dataset.img && el.files && el.files[0]) cropper(el.files[0], el.dataset.img);
+});
+dlg.addEventListener('click', e => {
+  if (!E) return;
+  const rm = e.target.closest('[data-rmimg]'); if (rm) { setPath(E.it, rm.dataset.rmimg, null); renderEdit(); return; }
+  if (e.target.closest('[data-zadd]')) { E.it.sizes.push({ k: '', oz: '', price: '' }); renderEdit(); return; }
+  const zd = e.target.closest('[data-zdel]'); if (zd) { E.it.sizes.splice(+zd.dataset.zdel, 1); renderEdit(); return; }
+  const d = e.target.closest('[data-d]'); if (!d) return;
+  if (d.dataset.d === 'cancel') { E = null; dlg.hidden = true; return; }
+  if (d.dataset.d === 'del') {
+    const nm = E.it.ar;
+    dlg.innerHTML = `<div class="dbox" style="max-width:420px"><h2>تحذف "${esc(nm)}" من المنيو؟</h2><p class="hint">إذا تبيه يرجع بعدين، استخدم "إخفاء" بدل الحذف.</p><div class="dacts"><button class="btn del" data-d="del2">حذف</button><button class="btn" data-d="back">رجوع</button></div></div>`;
+    return;
+  }
+  if (d.dataset.d === 'back') { renderEdit(); return; }
+  if (d.dataset.d === 'del2') { D.sections[E.si].items.splice(E.ii, 1); E = null; dlg.hidden = true; stash(); renderAdmin(); return; }
+  if (d.dataset.d === 'ok') saveItem();
+});
+const saveItem = () => {
+  const it = E.it;
+  it.ar = String(it.ar || '').trim(); it.en = String(it.en || '').trim();
+  if (!it.ar) return renderEdit('اكتب اسم المنتج بالعربي.');
+  if (E.hasSizes) {
+    it.sizes = (it.sizes || []).filter(z => String(z.k).trim() || z.price !== '');
+    if (!it.sizes.length || it.sizes.some(z => z.price === '')) return renderEdit('كل حجم يحتاج سعر.');
+  } else delete it.sizes;
+  if (E.mode === 'both') {
+    if (!E.hasSizes && (it.hot.price === '' || it.hot.price == null || it.iced.price === '' || it.iced.price == null)) return renderEdit('اكتب سعر الحار والبارد.');
+    delete it.price; delete it.img; delete it.temp;
+  } else {
+    if (!E.hasSizes && (it.price === '' || it.price == null)) return renderEdit('اكتب السعر.');
+    if (E.mode === 'none') delete it.temp; else it.temp = E.mode;
+    if (it.hot && !it.img) it.img = (it.hot || {}).img || (it.iced || {}).img || null;
+    delete it.hot; delete it.iced;
+  }
+  ['desc', 'note'].forEach(k => { it[k] = String(it[k] || '').trim(); if (!it[k]) delete it[k]; });
+  if (!it.hidden) delete it.hidden;
+  if (!it.id) { const used = new Set(D.sections.flatMap(s => s.items.map(x => x.id))); it.id = slugOf(it.en, used); }
+  if (E.ii >= 0) D.sections[E.si].items.splice(E.ii, 1, it);
+  if (E.ii >= 0 && E.newSi !== E.si) { D.sections[E.si].items.splice(E.ii, 1); D.sections[E.newSi].items.push(it); }
+  else if (E.ii < 0) D.sections[E.newSi].items.push(it);
+  E = null; dlg.hidden = true; stash(); renderAdmin();
+};
+
+// ───── قص الصورة ورفعها ─────
+const cropper = (file, key) => {
+  const url = URL.createObjectURL(file), im = new Image();
+  const back = renderEdit;
+  im.onload = () => {
+    let zoom = 1, ox = 0, oy = 0, drag = null;
+    dlg.innerHTML = `<div class="dbox" style="max-width:460px"><h2>ضبط الصورة</h2><p class="hint">اسحب الصورة لتحريكها، واستخدم الشريط للتكبير.</p>
+      <div class="crop"><canvas width="720" height="720" aria-label="معاينة الصورة"></canvas><input type="range" min="1" max="4" step="0.01" value="1" aria-label="تكبير"></div>
+      <div class="dacts"><button class="btn dark" data-c="use">استخدم الصورة</button><button class="btn" data-c="cancel">إلغاء</button></div></div>`;
+    const cv = dlg.querySelector('canvas'), cx = cv.getContext('2d'), rg = dlg.querySelector('input[type=range]');
+    const base = Math.min(im.width, im.height);
+    const clamp = () => { const s = base / zoom; ox = Math.max(0, Math.min(im.width - s, ox)); oy = Math.max(0, Math.min(im.height - s, oy)); };
+    ox = (im.width - base) / 2; oy = (im.height - base) / 2;
+    const draw = () => { clamp(); const s = base / zoom; cx.clearRect(0, 0, 720, 720); cx.drawImage(im, ox, oy, s, s, 0, 0, 720, 720); };
+    draw();
+    rg.oninput = () => { const s0 = base / zoom, cxm = ox + s0 / 2, cym = oy + s0 / 2; zoom = +rg.value; const s = base / zoom; ox = cxm - s / 2; oy = cym - s / 2; draw(); };
+    cv.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, ox, oy }; cv.setPointerCapture(e.pointerId); };
+    cv.onpointermove = e => { if (!drag) return; const k = (base / zoom) / cv.clientWidth; ox = drag.ox - (e.clientX - drag.x) * k; oy = drag.oy - (e.clientY - drag.y) * k; draw(); };
+    cv.onpointerup = () => { drag = null; };
+    dlg.querySelector('[data-c=cancel]').onclick = () => { URL.revokeObjectURL(url); back(); };
+    dlg.querySelector('[data-c=use]').onclick = async ev => {
+      const btn = ev.currentTarget; btn.disabled = true; btn.textContent = 'جاري الرفع…';
+      try {
+        const blob = await new Promise(r => cv.toBlob(r, 'image/webp', .85)) || await new Promise(r => cv.toBlob(r, 'image/jpeg', .88));
+        const res = await ASSETS.upload(blob);
+        setPath(E.it, key, res.img || { u: res.url });
+        URL.revokeObjectURL(url); back();
+      } catch (err) { URL.revokeObjectURL(url); back('ما قدرت أرفع الصورة. جرب مرة ثانية.'); }
+    };
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); back('هذا الملف مو صورة أو ما يفتح.'); };
+  im.src = url;
+};
+
+// ───── النشر ─────
+const publishNow = async () => {
+  if (!ART || busy) return;
+  busy = true; stash(); renderAdmin();
+  try {
+    await ART.publish(page(clone(D)));
+    // في Claude الصفحة تتحدث لحالها؛ في GitHub نحدّث المنيو هنا
+    if (GH) {
+      for (const k in DATA) delete DATA[k];
+      Object.assign(DATA, clone(D)); D = clone(DATA);
+      busy = false; stash(); renderMenu();
+      msg = ['ok', 'تم النشر ✓ الموقع يتحدث للزوار خلال دقيقة أو دقيقتين.'];
+      renderAdmin();
+    }
+  } catch (err) {
+    busy = false;
+    const c = err && err.code;
+    if (c === 'no_token') msg = ['err', 'ما انحفظ على الموقع: مفتاح GitHub لسا ما انربط باللوحة. تعديلاتك باقية.'];
+    else if (c === 'bad_token') msg = ['err', 'مفتاح GitHub غير صحيح أو انتهى. اضغطي "خروج" وادخلي مفتاح جديد.'];
+    else if (c === 'conflict' && GH) msg = ['err', 'صار تعارض مع نسخة ثانية. حدّثي الصفحة وجربي مرة ثانية، تعديلاتك محفوظة.'];
+    else if (c === 'conflict') msg = ['err', 'أحد نشر تعديل قبلك. الصفحة بتتحدث، وتعديلاتك محفوظة ترجع لك لما تفتح اللوحة.'];
+    else if (c === 'not_writer' || c === 'not_granted' || c === 'consent_required' || c === 'capability_disabled') msg = ['err', 'ما عندك صلاحية تنشر على هذا المنيو.'];
+    else if (c === 'rate_limited') msg = ['err', 'نشرت كثير ورا بعض. انتظر دقيقة وجرب.'];
+    else msg = ['err', 'صار خطأ وما انحفظ. جرب مرة ثانية.'];
+    renderAdmin();
+  }
+};
+admbtn.addEventListener('click', () => { location.hash = 'admin-weekly'; });
+
+// ───── الحفظ على GitHub (لما الصفحة مفتوحة برا Claude) ─────
+const gh = async (path, opt = {}) => {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}${opt.method ? '' : '?ref=' + BRANCH}`,
+    { ...opt, cache: 'no-store', headers: { Authorization: 'Bearer ' + localStorage.getItem(TKEY), Accept: 'application/vnd.github+json' } });
+  if (!r.ok) {
+    const e = new Error('github ' + r.status);
+    e.code = r.status === 401 || r.status === 403 ? 'bad_token' : r.status === 409 ? 'conflict' : r.status === 429 ? 'rate_limited' : 'github';
+    throw e;
+  }
+  return r.json();
+};
+const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s); };
+const ghPut = async (path, bytes, message) => {
+  let sha;
+  try { sha = (await gh(path)).sha; } catch (e) { if (e.code === 'bad_token') throw e; }
+  return gh(path, { method: 'PUT', body: JSON.stringify({ message, content: b64(bytes), branch: BRANCH, sha }) });
+};
+const needToken = async () => {
+  const t = localStorage.getItem(TKEY); if (t) return t;
+  const e = new Error('no_token'); e.code = 'no_token'; throw e;
+};
+const ghMode = () => {
+  isEditor = true;
+  ART = { publish: async html => { await needToken(); return ghPut('index.html', new TextEncoder().encode(html), 'تحديث المنيو من لوحة التحكم'); } };
+  ASSETS = {
+    upload: async blob => {
+      await needToken();
+      const ext = blob.type === 'image/jpeg' ? 'jpg' : 'webp', f = 'up-' + Date.now().toString(36);
+      await ghPut(`img/${f}.${ext}`, new Uint8Array(await blob.arrayBuffer()), 'رفع صورة من لوحة التحكم');
+      return { img: { f, ext, u: `https://raw.githubusercontent.com/${REPO}/${BRANCH}/img/${f}.${ext}` } };
+    }
+  };
+};
+// مفتاح GitHub محفوظ في المنيو مشفّر بكلمة سر اللوحة
+const u8 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const kdf = async (pw, salt) => crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' },
+  await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+const seal = async (pw, token) => {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await kdf(pw, salt), new TextEncoder().encode(token)));
+  return { salt: b64(salt), iv: b64(iv), ct: b64(ct) };
+};
+const unseal = async (pw, k) => new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u8(k.iv) }, await kdf(pw, u8(k.salt)), u8(k.ct)));
+const tokenOk = async t => {
+  const r = await fetch(`https://api.github.com/repos/${REPO}`, { cache: 'no-store', headers: { Authorization: 'Bearer ' + t } });
+  const j = await r.json();
+  return r.ok && !(j.permissions && !j.permissions.push);
+};
+const pwDialog = (title, body, onOk) => {
+  dlg.innerHTML = `<div class="dbox" style="max-width:460px"><h2>${title}</h2>${body}
+    <div class="dacts"><button class="btn dark" data-g="in">تم</button><button class="btn" data-g="out">إلغاء</button></div></div>`;
+  dlg.hidden = false; dlg.querySelector('input').focus();
+  dlg.querySelectorAll('input').forEach(i => i.onkeydown = e => { if (e.key === 'Enter') dlg.querySelector('[data-g=in]').click(); });
+  dlg.onclick = async e => {
+    const b = e.target.closest('[data-g]'); if (!b || b.disabled) return;
+    if (b.dataset.g === 'out') { dlg.hidden = true; dlg.onclick = null; onOk(null); return; }
+    b.disabled = true; b.textContent = 'لحظة…';
+    onOk(Object.fromEntries([...dlg.querySelectorAll('input')].map(i => [i.id, i.value.trim()])));
+  };
+};
+const ghLogin = err => {
+  pwDialog('دخول لوحة التحكم', `${err ? `<p class="note-err">${esc(err)}</p>` : ''}
+    <div class="fld"><label for="pw">كلمة السر</label><input id="pw" type="password" dir="ltr" autocomplete="current-password"></div>`,
+  async v => {
+    if (!v) { history.replaceState(null, '', location.pathname + location.search); return; }
+    if (!v.pw) return ghLogin('اكتبي كلمة السر.');
+    if (!DATA.key) {
+      if (v.pw !== PW) return ghLogin('كلمة السر غلط.');
+      sessionStorage.setItem(SKEY, 1);
+      dlg.hidden = true; dlg.onclick = null; ghMode(); openAdmin(); return;
+    }
+    let t;
+    try { t = await unseal(v.pw, DATA.key); } catch (x) { return ghLogin('كلمة السر غلط.'); }
+    if (!(await tokenOk(t).catch(() => false))) return ghLogin('مفتاح GitHub المحفوظ انتهى أو انحذف. اطلبي تحديثه.');
+    localStorage.setItem(TKEY, t);
+    dlg.hidden = true; dlg.onclick = null; ghMode(); openAdmin();
+  });
+};
+const changePw = () => pwDialog('تغيير كلمة السر', `<p class="hint">بعد ما تضغطين "تم"، اضغطي "حفظ ونشر" عشان تنحفظ.</p>
+  <div class="fld"><label for="npw">كلمة السر الجديدة</label><input id="npw" type="password" dir="ltr" autocomplete="new-password"></div>`,
+  async v => {
+    dlg.hidden = true; dlg.onclick = null;
+    if (!v || !v.npw) return;
+    let t; try { t = await needToken(); } catch (e) { return; }
+    D.key = await seal(v.npw, t);
+    stash(); msg = ['ok', 'تغيرت كلمة السر. اضغطي "حفظ ونشر" عشان تنحفظ.']; renderAdmin();
+  });
+
+// ───────── التنقل ─────────
+const route = () => {
+  const h = location.hash.slice(1);
+  if (h === 'admin-weekly') {
+    if (!isEditor && GH) { try { if (localStorage.getItem(TKEY) || sessionStorage.getItem(SKEY)) ghMode(); } catch (e) {} }
+    if (isEditor) { hideProd(); openAdmin(); } else if (GH) ghLogin();
+    return;
+  }
+  if (!adm.hidden) closeAdmin();
+  const it = bySlug[h];
+  if (it) showProd(it); else hideProd();
+};
 document.addEventListener('keydown', e => {
+  if (!dlg.hidden) { if (e.key === 'Escape') { dlg.hidden = true; E = null; } return; }
   const box = !veil.hidden ? veil : !prod.hidden ? prod : null;
   if (!box) return;
-  if (e.key === 'Escape') { if (box === veil) close(); else prod.querySelector('.back').click(); }
+  if (e.key === 'Escape') { if (box === veil) closeVeil(); else prod.querySelector('.back').click(); }
   if (e.key === 'Tab') {
     const f = [...box.querySelectorAll('button, a[href]')], first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 });
-
 addEventListener('hashchange', route);
+renderMenu();
 route();
+
+// المحررين بس يشوفون زر لوحة التحكم
+if (window.claude && claude.use) {
+  Promise.all([claude.use('assets'), claude.use('artifact')]).then(([as, ar]) => {
+    ASSETS = as; ART = ar;
+    isEditor = !!(as && ar);
+    if (!isEditor) return;
+    // لوحة التحكم تفتح من رابطها الخاص بس (#admin-weekly)، بدون زر داخل المنيو
+    try { const s = sessionStorage.getItem('weekly-draft'); if (s && s === JSON.stringify(clone(DATA))) sessionStorage.removeItem('weekly-draft'); } catch (e) {}
+    if (location.hash === '#admin-weekly') openAdmin();
+  }).catch(() => {});
+}
 }
 </script>
 </body>
