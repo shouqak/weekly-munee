@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منيو ويكلي</title>
+<title>منيو ويكلي – النسخة 2 (Copy)</title>
 <meta name="description" content="منيو كافيه ويكلي — قهوة، مشروبات، حلويات ومخبوزات.">
-<meta name="theme-color" content="#adb8d6">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#afb8d3">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -15,10 +15,11 @@
 /* VOICE: ودود وشبابي، بسيط
    IDEA: كوب ويكلي نفسه — اللافندر فوق، وصور المنتجات بخلفيتها المائلة الكحلي/الأبيض
    PICTURE: صور المنتجات المربعة؛ كل منتج له صفحته؛ لوحة تحكم للمالك فقط
-   COLOUR+TYPE: لافندر #ADB8D6، كحلي #342F43، أوف وايت #F2F3ED، زيتوني وكهرماني؛ IBM Plex Sans Arabic + Instrument Serif
+   COLOUR+TYPE: لافندر #afb8d3، كحلي #332f42، أوف وايت #f4f4f0، زيتوني وكهرماني؛ IBM Plex Sans Arabic + Instrument Serif
    LAYOUT: شعار، أقسام لاصقة، شبكة بطاقات، صفحة منتج، فوتر بالفروع والحسابات */
-:root{color-scheme:light;--bg:#f2f3ed;--ink:#342f43;--soft:#6a6580;--lav:#adb8d6;--navy:#342f43;--paper:#f2f3ed;--olive:#b6b134;--amber:#ecb153;--card:#fff;--line:#dfe1e8;--red:#b3261e}
-:root[data-theme]{color-scheme:light}
+:root{color-scheme:only light;--bg:#f4f4f0;--ink:#332f42;--soft:#6a6580;--lav:#afb8d3;--navy:#332f42;--paper:#f4f4f0;--olive:#b5b24c;--amber:#e2b363;--card:#fff;--line:#dfe1e8;--red:#b3261e}
+:root,:root[data-theme]{color-scheme:only light}
+html{background:#f4f4f0}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
@@ -32,7 +33,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero .logo{width:min(420px,72vw);height:auto;display:block;margin:0 auto}
 .hero .tag{font-size:clamp(28px,5vw,46px);line-height:1.05;margin:18px 0 6px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
-.chips span{font-size:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:99px;padding:4px 14px}
+.chips span,.chips a{font-size:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:99px;padding:4px 14px;color:var(--ink);text-decoration:none;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.chips a:hover{background:var(--bg)}
+a.soc{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:inline-grid;place-items:center;background:transparent;color:var(--navy);transition:transform .2s}
+a.soc:hover{transform:translateY(-2px)}
+a.soc svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chips a.soc{background:transparent;padding:0;justify-content:center}
+.chips a.soc:hover{background:transparent}
+a.soc .pin{width:28px;height:28px;stroke-width:2.1}
+.chips{gap:14px;align-items:center}
+.chips a.soc{width:48px;height:48px}
+.pin{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.branch a{display:inline-flex;align-items:center;gap:6px}
+.branch .pin{width:18px;height:18px}
+.mk{display:block;width:28px;height:28px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.mk-instagram{--m:url(data:image/png;base64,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)}
+.mk-tiktok{--m:url(data:image/png;base64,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)}
 
 .cats{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .cats .scroll{display:flex;gap:8px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
@@ -46,21 +62,21 @@ h2 .en{font-size:.62em;font-weight:400;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:22px}
 .item{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);color:inherit;text-decoration:none}
 a.item{transition:transform .2s,box-shadow .2s}
-a.item:hover{transform:translateY(-3px);box-shadow:0 12px 30px #342f431f}
+a.item:hover{transform:translateY(-3px);box-shadow:0 12px 30px #332f421f}
 .item.pick{animation:pick 1.6s ease}
 @keyframes pick{0%,60%{box-shadow:0 0 0 4px var(--amber)}100%{box-shadow:0 0 0 0 transparent}}
 .stack{position:relative;aspect-ratio:1;display:block;width:100%;perspective:900px;overflow:hidden}
 .cup{position:absolute;inset:0;transition:transform .6s cubic-bezier(.6,.05,.3,1),opacity .6s;backface-visibility:hidden}
 .cup>img{width:100%;height:100%;display:block;object-fit:cover}
-.nopic{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(162deg,#342f43 0 30%,#f2f3ed 30.3%)}
+.nopic{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(162deg,#332f42 0 30%,#f4f4f0 30.3%)}
 .nopic img{width:46%;margin-top:22%;opacity:.28}
 .cup.is-back{opacity:0;transform:translateX(-30%) scale(.8) rotate(-6deg)}
 .cup.to-back{opacity:0;transform:translateX(30%) scale(.8) rotate(6deg)}
 .cup.to-front{opacity:1;transform:none}
 .stamp{position:absolute;top:12px;inset-inline-start:12px;z-index:2;font-size:13px;font-weight:700;padding:3px 12px;border-radius:99px;color:var(--navy);background:var(--paper)}
 .stamp.hot{background:var(--amber)}
-.stamp.iced{background:#adb8d6}
-.stamp.both{background:linear-gradient(90deg,#adb8d6 50%,var(--amber) 50%)}
+.stamp.iced{background:#afb8d3}
+.stamp.both{background:linear-gradient(90deg,#afb8d3 50%,var(--amber) 50%)}
 .stamp.thump{animation:thump .35s ease}
 @keyframes thump{0%{transform:scale(1.5) rotate(-8deg)}100%{transform:none}}
 .words{padding:14px 16px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
@@ -70,7 +86,13 @@ a.item:hover{transform:translateY(-3px);box-shadow:0 12px 30px #342f431f}
 .price{font-size:22px;font-weight:700;white-space:nowrap}
 .price small{font-size:13px;font-weight:500}
 .cal{font-size:13px;color:var(--soft);white-space:nowrap}
-.addons{margin-top:28px;background:var(--lav);border-radius:16px;padding:14px 18px;font-size:15px}
+.addons{margin-top:24px;background:var(--lav);border-radius:14px;padding:8px 16px;font-size:14px;width:fit-content;max-width:100%;display:flex;flex-direction:column;gap:2px}
+.addons>b{font-size:14px}
+.ad{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:3px 0}
+.ad+.ad{border-top:1px solid #332f4222}
+.ad small{color:var(--soft);font-size:13px}
+.ad-alg{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+.ad-alg i{font-style:normal;background:#fbe3c4;color:#6b3d00;border-radius:99px;padding:1px 10px}
 .fine{font-size:13px;color:var(--soft);margin-top:40px;text-align:center}
 .empty{padding:60px 0;text-align:center;color:var(--soft)}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.words{padding:10px 12px 12px}.words b{font-size:16px}.words .en{font-size:15px}.price{font-size:19px}.stamp{font-size:12px;padding:2px 9px;top:8px;inset-inline-start:8px}.meta{flex-wrap:wrap}}
@@ -79,13 +101,14 @@ footer{background:var(--navy);color:var(--paper);text-align:center;padding:clamp
 footer .logo{width:min(300px,64vw);height:auto;display:block;margin:0 auto;filter:invert(1);opacity:.95}
 footer .en{font-size:clamp(24px,3.4vw,32px);margin:22px 0 0}
 .branches{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:30px auto 0;max-width:900px}
-.branch{border:1.5px solid #f2f3ed44;border-radius:18px;padding:14px 20px;min-width:200px;text-align:center}
+.branch{border:1.5px solid #f4f4f044;border-radius:18px;padding:14px 20px;min-width:200px;text-align:center}
 .branch b{display:block;font-size:18px}
 .branch span{display:block;font-size:14px;color:#d6d9e6}
 .branch a{color:var(--paper);font-size:14px;display:inline-block;margin-top:6px}
 .social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
-.social a{color:var(--paper);text-decoration:none;border:1.5px solid #f2f3ed66;border-radius:99px;padding:8px 18px;min-height:44px;display:inline-flex;align-items:center;font-weight:500}
-.social a:hover{background:#f2f3ed1a}
+.social a.soc{color:var(--paper)}
+.social a.soc .mk{width:32px;height:32px}
+.social{gap:18px}
 
 #prod{position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
 #prod[hidden]{display:none}
@@ -94,15 +117,21 @@ footer .en{font-size:clamp(24px,3.4vw,32px);margin:22px 0 0}
 .bar .back{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
 .bar .mini{height:34px;width:auto}
 .pwrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
-.pwrap>.stack{border-radius:24px;box-shadow:0 20px 50px #342f4322}
+.pwrap>.stack{border-radius:24px;box-shadow:0 20px 50px #332f4222}
 .pinfo h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:6px 0 4px;text-wrap:balance}
 .pinfo .en{font-size:clamp(22px,2.6vw,28px);color:var(--soft);margin:0}
 .seg{display:inline-flex;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:4px;gap:4px;margin-top:18px}
 .seg button{min-height:40px;min-width:84px;border:0;border-radius:99px;background:none;font-weight:700;cursor:pointer}
 .seg button[aria-pressed=true].hot{background:var(--amber);color:var(--navy)}
-.seg button[aria-pressed=true].iced{background:#adb8d6;color:var(--navy)}
+.seg button[aria-pressed=true].iced{background:#afb8d3;color:var(--navy)}
 .pinfo .desc{font-size:17px;line-height:1.75;margin:18px 0 0;max-width:46ch}
 .pinfo .note{display:inline-block;font-size:14px;background:color-mix(in srgb,var(--olive) 18%,transparent);border-radius:10px;padding:5px 12px;margin-top:14px}
+.alg{margin-top:20px}
+.alg h4{margin:0 0 8px;font-size:15px}
+.alg-l{display:flex;flex-wrap:wrap;gap:8px}
+.alg-l span{background:#fbe3c4;color:#6b3d00;border-radius:99px;padding:4px 14px;font-size:15px;font-weight:500}
+.alg-free{display:inline-block;background:#e6ecc6;color:#4d4a10;border-radius:99px;padding:4px 14px;font-size:15px;font-weight:500}
+.alg-ask{margin:0;font-size:15px;color:var(--soft)}
 .pmeta{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .pmeta .price{font-size:40px}
 .pmeta .cal{font-size:16px}
@@ -117,14 +146,14 @@ footer .en{font-size:clamp(24px,3.4vw,32px);margin:22px 0 0}
 .related .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
 @media(max-width:760px){.pwrap{grid-template-columns:minmax(0,1fr);gap:22px}.pmeta .price{font-size:34px}.related .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 
-#surprise{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;background:var(--navy);color:var(--paper);border:2px solid #adb8d6;border-radius:99px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 24px #342f4366;min-height:48px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+#surprise{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;background:var(--navy);color:var(--paper);border:2px solid #afb8d3;border-radius:99px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 24px #332f4266;min-height:48px;white-space:nowrap;display:flex;align-items:center;gap:8px}
 body.locked #surprise{display:none}
 .wstar{width:22px;height:28px;fill:var(--olive);flex:none;margin-block:-6px;transition:transform .4s}
 #surprise:hover .wstar{transform:rotate(-14deg) scale(1.1)}
 #veil{position:fixed;inset:0;z-index:20;background:var(--lav);display:grid;place-items:center;padding:20px;overflow:auto}
 #veil[hidden]{display:none}
 #veil .box{width:min(380px,100%);text-align:center}
-#veil .item{border:0;box-shadow:0 20px 50px #342f4333}
+#veil .item{border:0;box-shadow:0 20px 50px #332f4233}
 #veil .spinning .words{opacity:.25;transition:opacity .2s}
 #veil .acts{display:flex;gap:10px;justify-content:center;margin-top:18px}
 #veil .acts button{min-height:48px;border-radius:99px;padding:0 22px;font-weight:700;cursor:pointer;border:2px solid var(--navy)}
@@ -134,7 +163,7 @@ body.locked #surprise{display:none}
 #veil h3{margin:0 0 14px;font-size:20px}
 
 /* لوحة التحكم */
-#admbtn{position:fixed;top:12px;inset-inline-start:12px;z-index:9;background:var(--navy);color:var(--paper);border:0;border-radius:99px;padding:0 16px;min-height:44px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px #342f4344}
+#admbtn{position:fixed;top:12px;inset-inline-start:12px;z-index:9;background:var(--navy);color:var(--paper);border:0;border-radius:99px;padding:0 16px;min-height:44px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px #332f4244}
 #admbtn[hidden],body.locked #admbtn{display:none}
 #adm{position:fixed;inset:0;z-index:30;background:#e9ebf1;overflow-y:auto}
 #adm[hidden]{display:none}
@@ -144,7 +173,7 @@ body.locked #surprise{display:none}
 .btn{min-height:44px;border-radius:12px;padding:0 16px;font-weight:700;cursor:pointer;border:1.5px solid var(--line);background:var(--card)}
 .btn.pri{background:var(--olive);border-color:var(--olive);color:var(--navy)}
 .btn.dark{background:var(--navy);border-color:var(--navy);color:var(--paper)}
-.btn.ghost{background:transparent;border-color:#f2f3ed66;color:var(--paper)}
+.btn.ghost{background:transparent;border-color:#f4f4f066;color:var(--paper)}
 .btn.del{color:var(--red);border-color:#e6c4c2}
 .btn.sm{min-height:36px;padding:0 10px;font-size:14px;border-radius:10px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -156,7 +185,7 @@ body.locked #surprise{display:none}
 .apanel h3:first-child{margin-top:0}
 .row{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;flex-wrap:wrap}
 .row.off{opacity:.55}
-.row img,.row .nothumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:linear-gradient(162deg,#342f43 0 30%,#f2f3ed 30.3%)}
+.row img,.row .nothumb{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:linear-gradient(162deg,#332f42 0 30%,#f4f4f0 30.3%)}
 .row .t{flex:1;min-width:140px}
 .row .t b{display:block}
 .row .t small{color:var(--soft)}
@@ -169,7 +198,7 @@ body.locked #surprise{display:none}
 .hint{font-size:13px;color:var(--soft);margin:4px 0 12px}
 .note-ok{background:#eef3d6;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .note-err{background:#f8dfdd;color:var(--red);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:14px}
-#dlg{position:fixed;inset:0;z-index:40;background:#1b1e2a99;display:grid;place-items:center;padding:16px;overflow-y:auto}
+#dlg{position:fixed;inset:0;z-index:40;background:#1c1e2999;display:grid;place-items:center;padding:16px;overflow-y:auto}
 #dlg[hidden]{display:none}
 .dbox{background:var(--card);border-radius:18px;width:min(720px,100%);padding:20px;max-height:calc(100vh - 32px);overflow-y:auto}
 .dbox h2{font-size:22px;margin:0 0 14px}
@@ -177,7 +206,7 @@ body.locked #surprise{display:none}
 .sideblk{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
 .sideblk h4{margin:0 0 10px}
 .imgpick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.imgpick .pv{width:96px;height:96px;border-radius:12px;overflow:hidden;position:relative;flex:none;background:linear-gradient(162deg,#342f43 0 30%,#f2f3ed 30.3%)}
+.imgpick .pv{width:96px;height:96px;border-radius:12px;overflow:hidden;position:relative;flex:none;background:linear-gradient(162deg,#332f42 0 30%,#f4f4f0 30.3%)}
 .imgpick .pv img{width:100%;height:100%;object-fit:cover}
 .crop{display:flex;flex-direction:column;align-items:center;gap:10px}
 .crop canvas{width:min(320px,80vw);height:min(320px,80vw);border-radius:14px;touch-action:none;cursor:grab;background:#eee}
@@ -188,14 +217,14 @@ body.locked #surprise{display:none}
 </style>
 </head>
 <body>
-<script id="menu-data" type="application/json">{"tagline":"Same Coffee, Different Weeks","footerLine":"By coffee lovers, for coffee lovers","logo":{"f":"logo","u":"/_blob/a2c393f7741233fcc6c36676235f3393","ext":"png"},"branches":[{"id":"b1","name":"العوالي","city":"مكة","map":"https://www.google.com/maps?q=Weekly+%7C+%D9%88%D9%8A%D9%83%D9%84%D9%8A,+Al+Sheikh+Muhammad+Ibn+Manee,+Makkah+24372&ftid=0x15c205353befb337:0x4647e5a61d7c37be&entry=gps&shh=CAE&lucs=,94231188,100821559,47071704,94218641,100849095,100838877,121816461,100798797&g_ep=CAISEjI2LjQ4LjAuMDI3NzI5NTkzMBgAIIgnKk0sOTQyMzExODgsMTAwODIxNTU5LDQ3MDcxNzA0LDk0MjE4NjQxLDEwMDg0OTA5NSwxMDA4Mzg4NzcsMTIxODE2NDYxLDEwMDc5ODc5N0ICU0E%3D&skid=fe2d9465-912c-4fb1-88ca-231f0ef945ab&g_st=ic","hours":"","phone":""}],"social":[{"type":"instagram","label":"Instagram","url":"https://www.instagram.com/weekly.sa/?hl=ar"},{"type":"tiktok","label":"TikTok","url":"https://www.tiktok.com/@weekly.sa?is_from_webapp=1&sender_device=pc"}],"sections":[{"id":"coffee","ar":"مشروبات القهوة","en":"Coffee Drinks","items":[{"ar":"قهوة اليوم","en":"Coffee of the Day","hot":{"img":{"f":"cod-hot-12","u":"/_blob/792ae3055a0c43ee02049e256b7e905b"}},"iced":{"img":{"f":"cod-iced-12","u":"/_blob/5e0e312e1b8f24de07d1e5428e60d275"}},"cal":3,"sizes":[{"k":"S","oz":"7 oz","price":6,"img":{"hot":{"f":"cod-hot-7","u":"/_blob/4697b59c9320b1b3380a54dd49bc9c3c"},"iced":{"f":"cod-iced-7","u":"/_blob/43152fde59b4547153801fe5be1fbffb"}}},{"k":"M","oz":"9 oz","price":8,"img":null},{"k":"L","oz":"12 oz","price":12,"img":{"hot":{"f":"cod-hot-12","u":"/_blob/792ae3055a0c43ee02049e256b7e905b"},"iced":{"f":"cod-iced-12","u":"/_blob/5e0e312e1b8f24de07d1e5428e60d275"}}},{"k":"XL","oz":"16 oz","price":14,"img":{"hot":{"f":"cod-hot-16","u":"/_blob/8516f9cf72c109fdf084eaa804833705"},"iced":{"f":"cod-iced-16","u":"/_blob/d8c9473c27ae6683cc66238535d9c95c"}}}],"id":"p-coffee-of-the-day"},{"ar":"تركش كوفي","en":"Turkish Coffee","temp":"hot","price":7,"cal":15,"img":{"f":"turkish-coffee","u":"/_blob/0268c6a593efd8c84fe12f30c134abd3"},"id":"p-turkish-coffee"},{"ar":"أمريكانو","en":"Americano","hot":{"ar":"أمريكانو حار","en":"Hot Americano","price":10,"cal":3,"img":{"f":"hot-americano","u":"/_blob/9dc3b1753c7624c46dc9de707ddc1427"}},"iced":{"ar":"أمريكانو بارد","en":"Iced Americano","price":10,"cal":3,"img":{"f":"iced-americano","u":"/_blob/09b11cb6b8126523f94100049cf0bcb3"}},"id":"p-americano"},{"ar":"لاتيه","en":"Latte","hot":{"ar":"لاتيه حار","en":"Latte","price":14,"cal":125,"img":{"f":"latte-hot","u":"/_blob/360606ec2acbe049f7a2f2a5c15f1b92"}},"iced":{"ar":"آيس لاتيه","en":"Iced Latte","price":14,"cal":137,"img":{"f":"latte-iced","u":"/_blob/b7e26b18b9e1081066924a5fd48ab95f"}},"id":"p-latte"},{"ar":"آيس سبانش لاتيه","en":"Iced Spanish Latte","temp":"iced","price":13,"cal":301,"img":{"f":"iced-spanish-latte","u":"/_blob/931bd7c6db36dcada84411a84ecc5198"},"id":"p-iced-spanish-latte"},{"ar":"كورتادو","en":"Cortado","temp":"hot","price":10,"cal":67,"img":{"f":"cortado","u":"/_blob/07e398859d56fae530d3de3088d48663"},"id":"p-cortado"},{"ar":"كابتشينو","en":"Cappuccino","temp":"hot","price":13,"cal":112,"img":{"f":"cappuccino","u":"/_blob/6cf9b9e7c3548519237e5cd65389d391"},"id":"p-cappuccino"},{"ar":"إسبريسو","en":"Espresso","temp":"hot","price":8,"cal":4,"img":{"f":"espresso","u":"/_blob/9344b78bf4685d205335309978fdfbc1"},"id":"p-espresso"},{"ar":"إسبريسو ماكياتو","en":"Espresso Macchiato","temp":"hot","price":9,"cal":15,"img":{"f":"espresso-macchiato","u":"/_blob/54e01f8e0a7846158f2d70eecfaa414f"},"id":"p-espresso-macchiato"}]},{"id":"drinks","ar":"المشروبات","en":"Drinks","items":[{"ar":"آيس هاواي","en":"Ice Haway","temp":"iced","price":17,"cal":60,"img":{"f":"ice-haway","u":"/_blob/0793c5055435bb94d3de6f4e2da7c2e1"},"id":"p-ice-haway"},{"ar":"آيس كركديه","en":"Iced Hibiscus","temp":"iced","price":6,"cal":40,"img":{"f":"iced-hibiscus","u":"/_blob/6efb07bbdc34f2ceb1ca98e6d8c9988c"},"desc":"شاي مثلج بنكهة الكركديه المنعشة، بطعم فاكهي حامض وحلو في الوقت نفسه","id":"p-iced-hibiscus"},{"ar":"ماتشا","en":"Matcha","hot":{"ar":"ماتشا حار","en":"Hot Matcha","price":13,"cal":150,"img":{"f":"hot-matcha","u":"/_blob/1e8363ab8aa761a215de126f1f96148f"}},"iced":{"ar":"ماتشا بارد","en":"Iced Matcha","price":13,"cal":150,"img":{"f":"iced-matcha","u":"/_blob/11515332621a3f0e04e3483a4b571005"}},"id":"p-matcha"},{"ar":"كاتشا ماتشا","en":"Catch a Matcha","temp":"iced","price":17,"cal":78,"img":{"f":"catcha-matcha","u":"/_blob/a7051799c2e0f36d354f1ddf04c0920d"},"id":"p-catch-a-matcha"},{"ar":"ريد سي موهيتو","en":"Red Sea Mojito","temp":"iced","price":14,"cal":52,"img":{"f":"red-sea-mojito","u":"/_blob/f9b808cdc3ed34d54b0b2c481de18ad8"},"id":"p-red-sea-mojito"},{"ar":"آيس تي ليمون","en":"Ice Tea Lemon","temp":"iced","price":15,"cal":51,"img":{"f":"ice-tea-lemon","u":"/_blob/91c30d98d5a57cbbb79c1dafd209f10a"},"id":"p-ice-tea-lemon"},{"ar":"كولا كولد فوم","en":"Cola Cold Foam","temp":"iced","price":12,"cal":70,"img":{"f":"cola-cold-foam","u":"/_blob/87713ee3aeb2ad134e11335fe556485a"},"id":"p-cola-cold-foam"},{"ar":"ألفريدو بارد","en":"Iced Alfredo","temp":"iced","price":12,"cal":180,"img":{"f":"iced-alfredo","u":"/_blob/1ce7d1d476d44ef8baf2c2626794aa8d"},"id":"p-iced-alfredo"}]},{"id":"desserts","ar":"الحلويات","en":"Desserts","items":[{"ar":"مانجو باسك تشيز كيك","en":"Mango Basque Cheesecake","price":19,"cal":326,"img":{"f":"mango-basque","u":"/_blob/94af500dc6b1010fd14b3e4b0b7eb510"},"desc":"تشيز كيك باسك كريمي بقوام ناعم وغني، مع نكهة المانجو المنعشة","id":"p-mango-basque-cheesecake"},{"ar":"تمر","en":"Dates","price":9,"cal":360,"img":{"f":"dates","u":"/_blob/f5b49a81eae6cc1ca35cad72f7852614"},"desc":"3 حبات تمر فاخرة بحشوات وتغطيات متنوعة من الفول السوداني، البيكان، جوز الهند والحليب المحمّص، تجمع بين حلاوة التمر وغنى المكسرات","note":"فول سوداني – بيكان – حليب محموس · الحبات محددة وما تنختار","id":"p-dates"},{"ar":"سنيكرز بودينق","en":"Snickers Pudding","price":15,"cal":379,"img":{"f":"snickers-pudding","u":"/_blob/15a875598992b2890362e0025d4a3285"},"desc":"حلى بودينق بطبقات غنية من الشوكولاتة والكريمة مع لمسات مستوحاة من شوكولاتة السنيكرز","id":"p-snickers-pudding"},{"ar":"ويكلي كيك","en":"Weekly Cake","price":19,"cal":403,"img":{"f":"weekly-cake","u":"/_blob/45140235d29f1494d1271f3a76109af5"},"id":"p-weekly-cake"},{"ar":"كوكيز ويكلي","en":"Weekly Cookies","price":9,"cal":433,"img":{"f":"weekly-cookies","u":"/_blob/18e3955e25be0a8703140a255cfa0eaa"},"desc":"كوكيز طازج بقوام هش من الخارج وطري من الداخل، محضر بنكهة الزبدة مع قطع الشوكولاتة الغنية","id":"p-weekly-cookies"}]},{"id":"bites","ar":"بايتس","en":"Sweet Treats","items":[{"ar":"شوكلت سابليه","en":"Chocolate Sablé","price":16,"cal":356,"img":{"f":"chocolate-sable","u":"/_blob/77bc7c451f386c13d19335f73bbef657"},"desc":"سابليه بالشوكلت بطبقات متناسقة وقوام غني، تجمع بين نعومة الشوكلاته وقوام السابليه الهش","id":"p-chocolate-sable"},{"ar":"بايتس الحليب المحموس","en":"Toasted Milk Bites","price":8,"cal":52,"img":{"f":"toasted-milk-bites","u":"/_blob/aee32bd64d9de8570d8912812d2339a1"},"desc":"قاعدة من الحليب المحموس مغطاة بالشوكلاته، بمزيج متوازن من النكهات","id":"p-toasted-milk-bites"},{"ar":"لايم لوف كيك","en":"Lime Loaf Cake","price":7,"cal":157,"img":{"f":"lime-loaf","u":"/_blob/0697512d31c04fd017fbd217fb91d918"},"desc":"لوف كيك بنكهة الليمون بقوام طري وهش","id":"p-lime-loaf-cake"},{"ar":"كوكونت لوف كيك","en":"Coconut Loaf Cake","price":7,"cal":265,"img":{"f":"coconut-loaf","u":"/_blob/f8c36af01b03a5e1af70b7acf1c95f19"},"desc":"لوف كيك بنكهة جوز الهند، مغطى بالشوكلاته البيضاء ورشة جوز الهند","id":"p-coconut-loaf-cake"},{"ar":"كرات البروتين","en":"Protein Balls","price":8,"cal":51,"img":{"f":"protein-balls","u":"/_blob/1c440b39cba95101c888cadcf4b8198c"},"note":"حبتين","desc":"كرات لذيذة غنية بالبروتين","id":"p-protein-balls"},{"ar":"كورة الفول السوداني","en":"Peanut Ball","price":5,"cal":182,"img":{"f":"peanut-ball","u":"/_blob/50ddcf6c69b5dadc229ff20958e3afc6"},"desc":"كرات بنكهة الفول السوداني الغنية وقوام متماسك","id":"p-peanut-ball"}]},{"id":"pastries","ar":"المخبوزات","en":"Pastries","items":[{"ar":"ميني كروسون ليمون","en":"Mini Lemon Croissant","price":9,"cal":140,"img":{"f":"mini-lemon-croissant","u":"/_blob/798229bf942e49641ad09e49ee80826e"},"note":"تُباع قطعتين · 70 سعرة للحبة","desc":"كرواسون صغير هش وذهبي، محشو ومغطى بلمسة من صوص الليمون المنعش","id":"p-mini-lemon-croissant"},{"ar":"ميني كروسون شوكلت","en":"Mini Chocolate Croissant","price":9,"cal":140,"img":{"f":"mini-chocolate-croissant","u":"/_blob/f9f68378a2b7feaa3ccf9fc1e66a142b"},"note":"تُباع قطعتين · 70 سعرة للحبة","desc":"كرواسون صغير بطبقات هشة وغنية، محشو بالشوكولاتة","id":"p-mini-chocolate-croissant"},{"ar":"ميني كروسون فيتا تشيز","en":"Mini Feta Cheese Croissant","price":9,"cal":140,"img":{"f":"mini-feta-croissant","u":"/_blob/4a924b94b75b8a70b361cd521a8e00e6"},"note":"تُباع قطعتين · 70 سعرة للحبة","desc":"كرواسون صغير هش محشو بجبنة الفيتا الكريمية، بنكهة مالحة وغنية ورشة نعناع","id":"p-mini-feta-cheese-croissant"},{"ar":"تارت السبانخ","en":"Spinach Tart","price":10,"cal":187,"img":{"f":"spinach-tart","u":"/_blob/7acdf5a3f094b4aff587f45bacd4456c"},"desc":"عجينة هشة وحشوة كريمية بالسبانخ والمشروم، بسطح ذهبي محمّر","id":"p-spinach-tart"}]},{"id":"sandwiches","ar":"الساندويتشات","en":"Sandwiches","items":[{"ar":"برتزل دجاج","en":"Bretzel Chicken","price":12,"cal":332,"img":{"f":"bretzel-chicken","u":"/_blob/93acd1781e0bb6c4edfce5fd01be365f"},"desc":"خبز برتزل طري ومحمّر بحشوة الدجاج المتوازنة واللذيذة","id":"p-bretzel-chicken"},{"ar":"برتزل مكس تشيز بيستو","en":"Bretzel Mix Cheese Pesto","price":12,"cal":312,"img":{"f":"bretzel-pesto","u":"/_blob/54a07ac3973a04144534f085790490c4"},"desc":"خبز برتزل طري ومحمّر بحشوة الأجبان والبيستو","id":"p-bretzel-mix-cheese-pesto"},{"ar":"برتزل بيض","en":"Bretzel Egg","price":12,"cal":358,"img":{"f":"bretzel-egg","u":"/_blob/835baed6fcd7b8d086dcb34bee25fc8b"},"desc":"خبز برتزل طري ومحمّر بحشوة البيض مع الخس","id":"p-bretzel-egg"},{"ar":"برتزل تونة هالبينو","en":"Bretzel Tuna Jalapeño","price":12,"cal":398,"img":{"f":"bretzel-tuna","u":"/_blob/41c271e38a6fd5f22b58ceaa4b829c60"},"desc":"خبز برتزل طري ومحمّر بحشوة التونة والهالبينو، بطابع غني وحار شوي","id":"p-bretzel-tuna-jalapen-o"}]}],"addons":[{"ar":"فوم بروتين إضافي","price":10,"cal":137}],"key":{"salt":"PsMq/R2p4th7HJNgT9nQUA==","iv":"9cacMwKkxR5Fcup4","ct":"2eT8fm7PfKFQhR0SSkQLgNvAbv3hz6t2S/Frz0H/2z3wVSbFpnGqTVvgCMT+uDR0pcYsnLFMPGk3mZd62sq6X0qj/Z90nbPa+u1moR8TX3QzRaWTEtouiKnu7nz/fm/fqvGtrio9CpclZRsBjA=="}}</script>
+<script id="menu-data" type="application/json">{"tagline":"Same Coffee, Different Weeks","footerLine":"By coffee lovers, for coffee lovers","logo":{"f":"logo","u":"/_blob/a2c393f7741233fcc6c36676235f3393","ext":"png"},"branches":[{"id":"b1","name":"العوالي","city":"مكة","map":"https://www.google.com/maps/place/Weekly+%7C+%D9%88%D9%8A%D9%83%D9%84%D9%8A%E2%80%AD/@21.3601035,39.8916671,742m/data=!3m2!1e3!4b1!4m6!3m5!1s0x15c205353befb337:0x4647e5a61d7c37be!8m2!3d21.3601035!4d39.8916671!16s%2Fg%2F11zhfpkj0n?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D","hours":"","phone":""}],"social":[{"type":"instagram","label":"Instagram","url":"https://www.instagram.com/weekly.sa/?hl=ar"},{"type":"tiktok","label":"TikTok","url":"https://www.tiktok.com/@weekly.sa"}],"sections":[{"id":"coffee","ar":"مشروبات القهوة","en":"Coffee Drinks","items":[{"ar":"قهوة اليوم","en":"Coffee of the Day","hot":{"img":{"f":"cod-hot-12","u":"/_blob/792ae3055a0c43ee02049e256b7e905b"}},"iced":{"img":{"f":"cod-iced-12","u":"/_blob/5e0e312e1b8f24de07d1e5428e60d275"}},"cal":3,"sizes":[{"k":"S","oz":"7 oz","price":6,"img":{"hot":{"f":"cod-hot-7","u":"/_blob/4697b59c9320b1b3380a54dd49bc9c3c"},"iced":{"f":"cod-iced-7","u":"/_blob/43152fde59b4547153801fe5be1fbffb"}}},{"k":"M","oz":"9 oz","price":8,"img":null},{"k":"L","oz":"12 oz","price":12,"img":{"hot":{"f":"cod-hot-12","u":"/_blob/792ae3055a0c43ee02049e256b7e905b"},"iced":{"f":"cod-iced-12","u":"/_blob/5e0e312e1b8f24de07d1e5428e60d275"}}},{"k":"XL","oz":"16 oz","price":14,"img":{"hot":{"f":"cod-hot-16","u":"/_blob/8516f9cf72c109fdf084eaa804833705"},"iced":{"f":"cod-iced-16","u":"/_blob/d8c9473c27ae6683cc66238535d9c95c"}}}],"id":"p-coffee-of-the-day","allergens":"لا يوجد"},{"ar":"تركش كوفي","en":"Turkish Coffee","temp":"hot","price":7,"cal":15,"img":{"f":"turkish-coffee","u":"/_blob/0268c6a593efd8c84fe12f30c134abd3"},"id":"p-turkish-coffee","allergens":"لا يوجد"},{"ar":"أمريكانو","en":"Americano","hot":{"ar":"أمريكانو حار","en":"Hot Americano","price":10,"cal":3,"img":{"f":"hot-americano","u":"/_blob/9dc3b1753c7624c46dc9de707ddc1427"}},"iced":{"ar":"أمريكانو بارد","en":"Iced Americano","price":10,"cal":3,"img":{"f":"iced-americano","u":"/_blob/09b11cb6b8126523f94100049cf0bcb3"}},"id":"p-americano","allergens":"لا يوجد"},{"ar":"لاتيه","en":"Latte","hot":{"ar":"لاتيه حار","en":"Latte","price":14,"cal":125,"img":{"f":"latte-hot","u":"/_blob/360606ec2acbe049f7a2f2a5c15f1b92"}},"iced":{"ar":"آيس لاتيه","en":"Iced Latte","price":14,"cal":137,"img":{"f":"latte-iced","u":"/_blob/b7e26b18b9e1081066924a5fd48ab95f"}},"id":"p-latte","allergens":"حليب"},{"ar":"آيس سبانش لاتيه","en":"Iced Spanish Latte","temp":"iced","price":13,"cal":301,"img":{"f":"iced-spanish-latte","u":"/_blob/931bd7c6db36dcada84411a84ecc5198"},"id":"p-iced-spanish-latte","allergens":"حليب"},{"ar":"كورتادو","en":"Cortado","temp":"hot","price":10,"cal":67,"img":{"f":"cortado","u":"/_blob/07e398859d56fae530d3de3088d48663"},"id":"p-cortado","allergens":"حليب"},{"ar":"كابتشينو","en":"Cappuccino","temp":"hot","price":13,"cal":112,"img":{"f":"cappuccino","u":"/_blob/6cf9b9e7c3548519237e5cd65389d391"},"id":"p-cappuccino","allergens":"حليب"},{"ar":"إسبريسو","en":"Espresso","temp":"hot","price":8,"cal":4,"img":{"f":"espresso","u":"/_blob/9344b78bf4685d205335309978fdfbc1"},"id":"p-espresso","allergens":"لا يوجد"},{"ar":"إسبريسو ماكياتو","en":"Espresso Macchiato","temp":"hot","price":9,"cal":15,"img":{"f":"espresso-macchiato","u":"/_blob/54e01f8e0a7846158f2d70eecfaa414f"},"id":"p-espresso-macchiato","allergens":"حليب"}]},{"id":"drinks","ar":"المشروبات","en":"Drinks","items":[{"ar":"آيس هاواي","en":"Ice Haway","temp":"iced","price":17,"cal":60,"img":{"f":"ice-haway","u":"/_blob/0793c5055435bb94d3de6f4e2da7c2e1"},"id":"p-ice-haway","allergens":"لا يوجد"},{"ar":"آيس كركديه","en":"Iced Hibiscus","temp":"iced","price":6,"cal":40,"img":{"f":"iced-hibiscus","u":"/_blob/6efb07bbdc34f2ceb1ca98e6d8c9988c"},"desc":"شاي مثلج بنكهة الكركديه المنعشة، بطعم فاكهي حامض وحلو في الوقت نفسه","id":"p-iced-hibiscus","allergens":"لا يوجد"},{"ar":"ماتشا","en":"Matcha","hot":{"ar":"ماتشا حار","en":"Hot Matcha","price":13,"cal":150,"img":{"f":"hot-matcha","u":"/_blob/1e8363ab8aa761a215de126f1f96148f"}},"iced":{"ar":"ماتشا بارد","en":"Iced Matcha","price":13,"cal":150,"img":{"f":"iced-matcha","u":"/_blob/11515332621a3f0e04e3483a4b571005"}},"id":"p-matcha","allergens":"حليب"},{"ar":"كاتشا ماتشا","en":"Catch a Matcha","temp":"iced","price":17,"cal":78,"img":{"f":"catcha-matcha","u":"/_blob/a7051799c2e0f36d354f1ddf04c0920d"},"id":"p-catch-a-matcha","allergens":"حليب"},{"ar":"ريد سي موهيتو","en":"Red Sea Mojito","temp":"iced","price":14,"cal":52,"img":{"f":"red-sea-mojito","u":"/_blob/f9b808cdc3ed34d54b0b2c481de18ad8"},"id":"p-red-sea-mojito","allergens":"لا يوجد"},{"ar":"آيس تي ليمون","en":"Ice Tea Lemon","temp":"iced","price":15,"cal":51,"img":{"f":"ice-tea-lemon","u":"/_blob/91c30d98d5a57cbbb79c1dafd209f10a"},"id":"p-ice-tea-lemon","allergens":"لا يوجد"},{"ar":"كولا كولد فوم","en":"Cola Cold Foam","temp":"iced","price":12,"cal":70,"img":{"f":"cola-cold-foam","u":"/_blob/87713ee3aeb2ad134e11335fe556485a"},"id":"p-cola-cold-foam","allergens":"حليب"},{"ar":"ألفريدو بارد","en":"Iced Alfredo","temp":"iced","price":12,"cal":180,"img":{"f":"iced-alfredo","u":"/_blob/1ce7d1d476d44ef8baf2c2626794aa8d"},"id":"p-iced-alfredo","allergens":"حليب"}]},{"id":"desserts","ar":"الحلويات","en":"Desserts","items":[{"ar":"مانجو باسك تشيز كيك","en":"Mango Basque Cheesecake","price":19,"cal":326,"img":{"f":"mango-basque","u":"/_blob/94af500dc6b1010fd14b3e4b0b7eb510"},"desc":"تشيز كيك باسك كريمي بقوام ناعم وغني، مع نكهة المانجو المنعشة","id":"p-mango-basque-cheesecake","allergens":"حليب، بيض، جلوتين"},{"ar":"تمر","en":"Dates","price":9,"cal":360,"img":{"f":"dates","u":"/_blob/f5b49a81eae6cc1ca35cad72f7852614"},"desc":"3 حبات تمر فاخرة بحشوات وتغطيات متنوعة من الفول السوداني، البيكان، جوز الهند والحليب المحمّص، تجمع بين حلاوة التمر وغنى المكسرات","note":"فول سوداني – بيكان – حليب محموس · الحبات محددة وما تنختار","id":"p-dates","allergens":"فول سوداني، سمسم، حليب، مكسرات"},{"ar":"سنيكرز بودينق","en":"Snickers Pudding","price":15,"cal":379,"img":{"f":"snickers-pudding","u":"/_blob/15a875598992b2890362e0025d4a3285"},"desc":"حلى بودينق بطبقات غنية من الشوكولاتة والكريمة مع لمسات مستوحاة من شوكولاتة السنيكرز","id":"p-snickers-pudding","allergens":"حليب، بيض، جلوتين، صويا، فول سوداني"},{"ar":"ويكلي كيك","en":"Weekly Cake","price":19,"cal":403,"img":{"f":"weekly-cake","u":"/_blob/45140235d29f1494d1271f3a76109af5"},"id":"p-weekly-cake","allergens":"حليب، جلوتين، صويا"},{"ar":"كوكيز ويكلي","en":"Weekly Cookies","price":9,"cal":433,"img":{"f":"weekly-cookies","u":"/_blob/18e3955e25be0a8703140a255cfa0eaa"},"desc":"كوكيز طازج بقوام هش من الخارج وطري من الداخل، محضر بنكهة الزبدة مع قطع الشوكولاتة الغنية","id":"p-weekly-cookies","allergens":"حليب، بيض، جلوتين"}]},{"id":"bites","ar":"بايتس","en":"Sweet Treats","items":[{"ar":"شوكلت سابليه","en":"Chocolate Sablé","price":16,"cal":356,"img":{"f":"chocolate-sable","u":"/_blob/77bc7c451f386c13d19335f73bbef657"},"desc":"سابليه بالشوكلت بطبقات متناسقة وقوام غني، تجمع بين نعومة الشوكلاته وقوام السابليه الهش","id":"p-chocolate-sable","allergens":"حليب، جلوتين، صويا"},{"ar":"بايتس الحليب المحموس","en":"Toasted Milk Bites","price":8,"cal":52,"img":{"f":"toasted-milk-bites","u":"/_blob/aee32bd64d9de8570d8912812d2339a1"},"desc":"قاعدة من الحليب المحموس مغطاة بالشوكلاته، بمزيج متوازن من النكهات","id":"p-toasted-milk-bites","allergens":"حليب، جلوتين، صويا"},{"ar":"لايم لوف كيك","en":"Lime Loaf Cake","price":7,"cal":157,"img":{"f":"lime-loaf","u":"/_blob/0697512d31c04fd017fbd217fb91d918"},"desc":"لوف كيك بنكهة الليمون بقوام طري وهش","id":"p-lime-loaf-cake","allergens":"حليب، بيض، جلوتين"},{"ar":"كوكونت لوف كيك","en":"Coconut Loaf Cake","price":7,"cal":265,"img":{"f":"coconut-loaf","u":"/_blob/f8c36af01b03a5e1af70b7acf1c95f19"},"desc":"لوف كيك بنكهة جوز الهند، مغطى بالشوكلاته البيضاء ورشة جوز الهند","id":"p-coconut-loaf-cake","allergens":"حليب، بيض، جلوتين، صويا"},{"ar":"كرات البروتين","en":"Protein Balls","price":8,"cal":51,"img":{"f":"protein-balls","u":"/_blob/1c440b39cba95101c888cadcf4b8198c"},"note":"حبتين","desc":"كرات لذيذة غنية بالبروتين","id":"p-protein-balls","allergens":"حليب، جلوتين"},{"ar":"كورة الفول السوداني","en":"Peanut Ball","price":5,"cal":182,"img":{"f":"peanut-ball","u":"/_blob/50ddcf6c69b5dadc229ff20958e3afc6"},"desc":"كرات بنكهة الفول السوداني الغنية وقوام متماسك","id":"p-peanut-ball","allergens":"فول سوداني"}]},{"id":"pastries","ar":"المخبوزات","en":"Pastries","items":[{"ar":"ميني كروسون ليمون","en":"Mini Lemon Croissant","price":9,"cal":140,"img":{"f":"mini-lemon-croissant","u":"/_blob/798229bf942e49641ad09e49ee80826e"},"note":"تُباع قطعتين · 70 سعرة للحبة","desc":"كرواسون صغير هش وذهبي، محشو ومغطى بلمسة من صوص الليمون المنعش","id":"p-mini-lemon-croissant","allergens":"جلوتين، صويا، حليب، بيض"},{"ar":"ميني كروسون شوكلت","en":"Mini Chocolate Croissant","price":9,"cal":140,"img":{"f":"mini-chocolate-croissant","u":"/_blob/f9f68378a2b7feaa3ccf9fc1e66a142b"},"note":"تُباع قطعتين · 70 سعرة للحبة","desc":"كرواسون صغير بطبقات هشة وغنية، محشو بالشوكولاتة","id":"p-mini-chocolate-croissant","allergens":"جلوتين، حليب، بيض، صويا"},{"ar":"ميني كروسون فيتا تشيز","en":"Mini Feta Cheese Croissant","price":9,"cal":140,"img":{"f":"mini-feta-croissant","u":"/_blob/4a924b94b75b8a70b361cd521a8e00e6"},"note":"تُباع قطعتين · 70 سعرة للحبة","desc":"كرواسون صغير هش محشو بجبنة الفيتا الكريمية، بنكهة مالحة وغنية ورشة نعناع","id":"p-mini-feta-cheese-croissant","allergens":"جلوتين، حليب، بيض"},{"ar":"تارت السبانخ","en":"Spinach Tart","price":10,"cal":187,"img":{"f":"spinach-tart","u":"/_blob/7acdf5a3f094b4aff587f45bacd4456c"},"desc":"عجينة هشة وحشوة كريمية بالسبانخ والمشروم، بسطح ذهبي محمّر","id":"p-spinach-tart","allergens":"حليب، بيض، جلوتين"}]},{"id":"sandwiches","ar":"الساندويتشات","en":"Sandwiches","items":[{"ar":"برتزل دجاج","en":"Bretzel Chicken","price":12,"cal":332,"img":{"f":"bretzel-chicken","u":"/_blob/93acd1781e0bb6c4edfce5fd01be365f"},"desc":"خبز برتزل طري ومحمّر بحشوة الدجاج المتوازنة واللذيذة","id":"p-bretzel-chicken","allergens":"جلوتين، حليب، بيض، خردل"},{"ar":"برتزل مكس تشيز بيستو","en":"Bretzel Mix Cheese Pesto","price":12,"cal":312,"img":{"f":"bretzel-pesto","u":"/_blob/54a07ac3973a04144534f085790490c4"},"desc":"خبز برتزل طري ومحمّر بحشوة الأجبان والبيستو","id":"p-bretzel-mix-cheese-pesto","allergens":"جلوتين، حليب، بيض، مكسرات"},{"ar":"برتزل بيض","en":"Bretzel Egg","price":12,"cal":358,"img":{"f":"bretzel-egg","u":"/_blob/835baed6fcd7b8d086dcb34bee25fc8b"},"desc":"خبز برتزل طري ومحمّر بحشوة البيض مع الخس","id":"p-bretzel-egg","allergens":"جلوتين، حليب، بيض، خردل"},{"ar":"برتزل تونة هالبينو","en":"Bretzel Tuna Jalapeño","price":12,"cal":398,"img":{"f":"bretzel-tuna","u":"/_blob/41c271e38a6fd5f22b58ceaa4b829c60"},"desc":"خبز برتزل طري ومحمّر بحشوة التونة والهالبينو، بطابع غني وحار شوي","id":"p-bretzel-tuna-jalapen-o","allergens":"جلوتين، حليب، بيض، أسماك، خردل"}]}],"addons":[{"ar":"فوم بروتين إضافي","price":10,"cal":137,"allergens":"حليب"}],"key":{"salt":"PsMq/R2p4th7HJNgT9nQUA==","iv":"9cacMwKkxR5Fcup4","ct":"2eT8fm7PfKFQhR0SSkQLgNvAbv3hz6t2S/Frz0H/2z3wVSbFpnGqTVvgCMT+uDR0pcYsnLFMPGk3mZd62sq6X0qj/Z90nbPa+u1moR8TX3QzRaWTEtouiKnu7nz/fm/fqvGtrio9CpclZRsBjA=="}}</script>
 <script id="app">
 {
 // ───────── البيانات ─────────
 const DATA = JSON.parse(document.getElementById('menu-data').textContent);
 const CSS_SRC = document.getElementById('css').textContent;
 const APP_SRC = document.getElementById('app').textContent;
-const HEAD = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>منيو ويكلي</title>\n<meta name="description" content="منيو كافيه ويكلي — قهوة، مشروبات، حلويات ومخبوزات.">\n<meta name="theme-color" content="#adb8d6">\n<meta name="color-scheme" content="light">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">\n<link rel="icon" type="image/png" href="img/logo.png">\n';
+const HEAD = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>منيو ويكلي</title>\n<meta name="description" content="منيو كافيه ويكلي — قهوة، مشروبات، حلويات ومخبوزات.">\n<meta name="theme-color" content="#afb8d3">\n<meta name="color-scheme" content="only light">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">\n<link rel="icon" type="image/png" href="img/logo.png">\n';
 const SC = '<' + '/script>';
 // الصفحة الكاملة من البيانات — هذا اللي ينحفظ لما تضغط "نشر"
 const page = data => '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n' + HEAD + '<style id="css">' + CSS_SRC + '</style>\n</head>\n<body>\n<script id="menu-data" type="application/json">'
@@ -238,6 +267,17 @@ document.body.insertAdjacentHTML('afterbegin', `
 <div id="adm" hidden></div>
 <div id="dlg" role="dialog" aria-modal="true" hidden></div>`);
 
+const ICO = {
+  camera: '<path d="M4 7.5h3.2L8.8 5h6.4l1.6 2.5H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/>',
+  note: '<path d="M9 17.5V6.5l10-2.2v11"/><circle cx="6.6" cy="17.5" r="2.4"/><circle cx="16.6" cy="15.3" r="2.4"/>',
+  chat: '<path d="M4 5h16v11H10l-5 4v-4H4z"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>',
+  link: '<path d="M10 14l4-4M8.5 11.5l-2 2a3 3 0 0 0 4 4l2-2M15.5 12.5l2-2a3 3 0 0 0-4-4l-2 2"/>'
+};
+const SOC_ICO = { instagram: 'camera', tiktok: 'note', snapchat: 'chat', whatsapp: 'chat', website: 'globe' };
+const PIN = '<svg class="pin" viewBox="3.6 1.3 16.8 21.2" aria-hidden="true"><path d="M12 21.5s-7.2-6.4-7.2-12a7.2 7.2 0 0 1 14.4 0c0 5.6-7.2 12-7.2 12z"/><circle cx="12" cy="9.5" r="3"/></svg>';
+const MARKS = ['instagram', 'tiktok'];
+const socBtn = (x, cls) => `<a class="${cls}" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener" aria-label="${esc(x.label || x.type)}" title="${esc(x.label || x.type)}">${MARKS.includes(x.type) ? `<i class="mk mk-${x.type}" aria-hidden="true"></i>` : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICO[SOC_ICO[x.type]] || ICO.link}</svg>`}</a>`;
 // ───────── المنيو ─────────
 const face = (it, side) => {
   const s = side ? (it[side] || {}) : it;
@@ -253,6 +293,13 @@ const index = () => {
     it._first = it._two ? (it.iced.img && !(it.hot && it.hot.img) ? 'iced' : 'hot') : null;
     bySlug[it.id] = it; it._i = all.push(it) - 1;
   }));
+};
+const algList = a => String(a || '').split(/[،,]/).map(x => x.trim().replace(/[.。]$/, '')).filter(Boolean);
+const algHTML = a => {
+  const l = algList(a);
+  if (!l.length) return '';
+  if (l.length === 1 && /^لا يوجد/.test(l[0])) return '<div class="alg"><h4>مسببات الحساسية</h4><span class="alg-free">لا يوجد</span></div>';
+  return `<div class="alg"><h4>مسببات الحساسية</h4><div class="alg-l">${l.map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`;
 };
 const sizePrice = z => Math.min(...z.map(s => +s.price || 0));
 const priceHTML = (it, f) => it.sizes && it.sizes.length
@@ -272,16 +319,17 @@ const renderMenu = () => {
   index();
   document.getElementById('tagline').textContent = DATA.tagline || '';
   document.getElementById('fline').textContent = DATA.footerLine || '';
-  document.getElementById('chips').innerHTML = (DATA.branches || []).map(b => `<span>${esc([b.city, b.name].filter(Boolean).join(' – '))}</span>`).join('');
-  document.getElementById('branches').innerHTML = (DATA.branches || []).map(b => `<div class="branch"><b>${esc([b.city, b.name].filter(Boolean).join(' – '))}</b>${b.hours ? `<span>${esc(b.hours)}</span>` : ''}${b.phone ? `<span dir="ltr">${esc(b.phone)}</span>` : ''}${safeUrl(b.map) ? `<a href="${esc(safeUrl(b.map))}" target="_blank" rel="noopener">الموقع على الخريطة ↗</a>` : ''}</div>`).join('');
-  document.getElementById('social').innerHTML = (DATA.social || []).filter(s => safeUrl(s.url)).map(s => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.label || s.type)}</a>`).join('');
+  document.getElementById('chips').innerHTML = (DATA.branches || []).map(b => { const t = esc([b.city, b.name].filter(Boolean).join(' – ')), u = safeUrl(b.map); return u ? `<a class="soc" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${t} على الخريطة" title="${t}">${PIN}</a>` : ''; }).join('')
+    + (DATA.social || []).filter(x => safeUrl(x.url)).map(x => socBtn(x, 'soc')).join('');
+  document.getElementById('branches').innerHTML = (DATA.branches || []).map(b => `<div class="branch"><b>${esc([b.city, b.name].filter(Boolean).join(' – '))}</b>${b.hours ? `<span>${esc(b.hours)}</span>` : ''}${b.phone ? `<span dir="ltr">${esc(b.phone)}</span>` : ''}${safeUrl(b.map) ? `<a href="${esc(safeUrl(b.map))}" target="_blank" rel="noopener">${PIN}الموقع على الخريطة</a>` : ''}</div>`).join('');
+  document.getElementById('social').innerHTML = (DATA.social || []).filter(x => safeUrl(x.url)).map(x => socBtn(x, 'soc')).join('');
   const secs = DATA.sections.filter(s => s.items.some(i => !i.hidden));
   cats.innerHTML = secs.map(s => `<a href="#${esc(s.id)}">${esc(s.ar)}</a>`).join('');
   menu.innerHTML = secs.length ? secs.map((sec, n) => `
     <section id="${esc(sec.id)}">
       <h2>${esc(sec.ar)} <span class="en">${esc(sec.en)}</span></h2>
       <div class="grid">${sec.items.filter(i => !i.hidden).map(it => card(it)).join('')}</div>
-      ${n === 0 && DATA.addons && DATA.addons.length ? `<div class="addons"><b>إضافات:</b> ${DATA.addons.map(a => `${esc(a.ar)} +${esc(a.price)} ر.س${a.cal !== '' && a.cal != null ? ` (${esc(a.cal)} سعرة)` : ''}`).join(' · ')}</div>` : ''}
+      ${n === 0 && DATA.addons && DATA.addons.length ? `<div class="addons"><b>إضافات</b>${DATA.addons.map(a => `<div class="ad"><span>${esc(a.ar)} <b>+${esc(a.price)} ر.س</b>${a.cal !== '' && a.cal != null ? ` <small>(${esc(a.cal)} سعرة)</small>` : ''}</span>${algList(a.allergens).length ? `<span class="ad-alg">مسببات الحساسية: ${algList(a.allergens).map(x => `<i>${esc(x)}</i>`).join('')}</span>` : ''}</div>`).join('')}</div>` : ''}
     </section>`).join('') + '<p class="fine">الأسعار بالريال السعودي · السعرات الحرارية تقريبية</p>'
     : '<p class="empty">المنيو فاضي حاليًا.</p>';
   if (spy) spy.disconnect();
@@ -304,6 +352,7 @@ const info = it => {
     + (it._two ? `<div class="seg" role="group" aria-label="حار أو بارد">${['hot', 'iced'].map(s => `<button type="button" class="${s}" data-side="${s}" aria-pressed="${s === side}">${T[s]}</button>`).join('')}</div>` : '')
     + (it.desc ? `<p class="desc">${esc(it.desc)}</p>` : '')
     + (it.note ? `<span class="note">${esc(it.note)}</span>` : '')
+    + algHTML(it.allergens)
     + (it.sizes && it.sizes.length ? `<div class="sizes" role="group" aria-label="الحجم">${it.sizes.map((s, n) => `<button type="button" data-size="${n}" aria-pressed="${n === size}"><span>${esc(s.k)}</span><b>${esc(s.price)}</b><small dir="ltr">${esc(s.oz)}</small></button>`).join('')}</div>` : '')
     + `<div class="pmeta">${z ? `<span class="price">${esc(z.price)} ${SR}</span><span class="cal" dir="ltr">${esc(z.k)}${z.oz ? ' · ' + esc(z.oz) : ''}</span>` : priceHTML(it, f)}${calHTML(f)}</div>`;
 };
@@ -462,6 +511,7 @@ const panels = {
     <div class="row"><div class="fld"><label>الاسم</label><input data-f="ad.ar" data-i="${i}" value="${esc(a.ar)}"></div>
     <div class="fld" style="max-width:120px"><label>السعر</label><input data-f="ad.price" data-i="${i}" value="${esc(a.price)}" inputmode="decimal"></div>
     <div class="fld" style="max-width:120px"><label>السعرات</label><input data-f="ad.cal" data-i="${i}" value="${esc(a.cal)}" inputmode="numeric"></div>
+    <div class="fld"><label>مسببات الحساسية</label><input data-f="ad.allergens" data-i="${i}" value="${esc(a.allergens)}"></div>
     <button class="btn sm del" data-act="addel" data-i="${i}">حذف</button></div>`).join('') + '<button class="btn sm" data-act="adadd">+ إضافة</button>'
     + (GH ? '<h3>كلمة سر لوحة التحكم</h3><button class="btn sm" data-act="pw">تغيير كلمة السر</button>' : '')
 };
@@ -484,7 +534,7 @@ adm.addEventListener('input', e => {
   else if (grp === 'br') D.branches[i][key] = v;
   else if (grp === 'so') { D.social[i][key] = v; if (key === 'type') { const l = SOCIAL.find(s => s[0] === v); if (l && !D.social[i].label) D.social[i].label = l[1]; } }
   else if (grp === 'g') D[key] = v;
-  else if (grp === 'ad') D.addons[i][key] = key === 'ar' ? v : num(v);
+  else if (grp === 'ad') D.addons[i][key] = key === 'ar' || key === 'allergens' ? v : num(v);
   stash();
   const st = adm.querySelector('.st'); if (st) st.textContent = dirty() ? 'فيه تعديلات ما انحفظت' : 'كل شي محفوظ';
   adm.querySelectorAll('[data-act=publish],[data-act=discard]').forEach(b => b.disabled = !dirty() || busy);
@@ -558,6 +608,7 @@ const renderEdit = (err) => {
     </div>
     <div class="fld" style="margin-bottom:12px"><label>الوصف (يطلع في صفحة المنتج)</label><textarea data-e="desc">${esc(it.desc)}</textarea></div>
     <div class="fld" style="margin-bottom:12px"><label>ملاحظة صغيرة (اختياري)</label><input data-e="note" value="${esc(it.note)}" placeholder="مثال: تُباع قطعتين"></div>
+    <div class="fld" style="margin-bottom:12px"><label>مسببات الحساسية</label><input data-e="allergens" value="${esc(it.allergens)}" placeholder="مثال: حليب، بيض، جلوتين — أو: لا يوجد"><span class="hint" style="margin:0">افصل بينها بفاصلة. إذا تركته فاضي ما يطلع قسم الحساسية في صفحة المنتج.</span></div>
     <label class="chk"><input type="checkbox" data-e="_sizes" ${E.hasSizes ? 'checked' : ''}> له أحجام بأسعار مختلفة</label>
     ${E.hasSizes ? `<div class="sideblk"><h4>الأحجام</h4>${(it.sizes || []).map((z, n) => `<div class="szrow">
       <div class="fld"><label>الحجم</label><input data-z="k" data-n="${n}" value="${esc(z.k)}" dir="ltr"></div>
@@ -625,7 +676,7 @@ const saveItem = () => {
     if (it.hot && !it.img) it.img = (it.hot || {}).img || (it.iced || {}).img || null;
     delete it.hot; delete it.iced;
   }
-  ['desc', 'note'].forEach(k => { it[k] = String(it[k] || '').trim(); if (!it[k]) delete it[k]; });
+  ['desc', 'note', 'allergens'].forEach(k => { it[k] = String(it[k] || '').trim(); if (!it[k]) delete it[k]; });
   if (!it.hidden) delete it.hidden;
   if (!it.id) { const used = new Set(D.sections.flatMap(s => s.items.map(x => x.id))); it.id = slugOf(it.en, used); }
   if (E.ii >= 0) D.sections[E.si].items.splice(E.ii, 1, it);
@@ -696,7 +747,6 @@ const publishNow = async () => {
   }
 };
 admbtn.addEventListener('click', () => { location.hash = 'admin-weekly'; });
-
 // ───── الحفظ على GitHub (لما الصفحة مفتوحة برا Claude) ─────
 const gh = async (path, opt = {}) => {
   const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}${opt.method ? '' : '?ref=' + BRANCH}`,
